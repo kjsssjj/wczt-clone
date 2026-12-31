@@ -1,0 +1,1938 @@
+{
+ "clone": {
+  "pages": [
+   "aliPayLiaotian_page1",
+   "gongshang_page6",
+   "home",
+   "liaotian_page1",
+   "zhifubao_page35"
+  ],
+  "rows": 65,
+  "present_clicked": 65,
+  "errs": 0,
+  "matrix": [
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "android",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "bcsignal",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "browsermode",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 "
+    ]
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "colorest",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "colorpick",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "copyimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:复制成功"
+    ]
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "editmenu",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "favimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:收藏成功",
+     "本地键:collect"
+    ]
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "gettime",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "ios",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "msgpanel",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "random",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "resetdata",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ]
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "saveimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:保存成功",
+     "下载:d08a9c2c-7f3e-42f6-9a5c-"
+    ]
+   },
+   {
+    "page": "aliPayLiaotian_page1",
+    "action": "wallpaper",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原"
+    ]
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "android",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "bcsignal",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "browsermode",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 "
+    ]
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "colorest",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "colorpick",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "copyimg",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "editmenu",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "favimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:收藏成功",
+     "本地键:collect"
+    ]
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "gettime",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "ios",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "msgpanel",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "random",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "resetdata",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ]
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "saveimg",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "gongshang_page6",
+    "action": "wallpaper",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原"
+    ]
+   },
+   {
+    "page": "home",
+    "action": "import",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:模板迁移/导入 一键迁移所有图的填写内容，以及通过“添加模板”保存的多套数据。 "
+    ]
+   },
+   {
+    "page": "home",
+    "action": "lang",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:zh zh-TW 简 简体中文 ✓ TW 繁體中文（台灣） HK 繁體中文（香港",
+     "下拉+19"
+    ]
+   },
+   {
+    "page": "home",
+    "action": "notice",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:公告 【旺财作图正版】新增功能更新公告 更新时间：2026年12月31日 更新内"
+    ]
+   },
+   {
+    "page": "home",
+    "action": "search",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:搜索模板 输入关键词，查找具体模板后点击进入"
+    ]
+   },
+   {
+    "page": "home",
+    "action": "theme",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "主题色 rgb(8, 179, 191)→rgb(255, 0, 0)",
+     "本地键:colorAll"
+    ]
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "android",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "bcsignal",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "browsermode",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 "
+    ]
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "colorest",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "colorpick",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "copyimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:复制成功"
+    ]
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "editmenu",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "favimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:收藏成功",
+     "本地键:collect"
+    ]
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "gettime",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "ios",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "msgpanel",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "random",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "resetdata",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ]
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "saveimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:保存成功",
+     "下载:a397825f-540e-4da6-a517-"
+    ]
+   },
+   {
+    "page": "liaotian_page1",
+    "action": "wallpaper",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原"
+    ]
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "android",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "bcsignal",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "browsermode",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 "
+    ]
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "colorest",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "colorpick",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "copyimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:复制成功"
+    ]
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "editmenu",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "favimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:收藏成功",
+     "本地键:collect"
+    ]
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "gettime",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "ios",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "msgpanel",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "random",
+    "present": true,
+    "clicked": true,
+    "effect": []
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "resetdata",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ]
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "saveimg",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "消息:保存成功",
+     "下载:dc260400-068d-490b-bb44-"
+    ]
+   },
+   {
+    "page": "zhifubao_page35",
+    "action": "wallpaper",
+    "present": true,
+    "clicked": true,
+    "effect": [
+     "弹层:选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原"
+    ]
+   }
+  ]
+ },
+ "source": {
+  "rows": 57,
+  "valid": 57,
+  "auth_expired": 0,
+  "valid_window": [
+   "2026-12-30T21:37:04.004Z",
+   "2026-12-30T21:44:35.136Z"
+  ],
+  "expired_from": ""
+ },
+ "pair": [
+  {
+   "page": "home",
+   "action": "notice",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "公告 【旺财作图正版】新增功能更新公告 更新时间：2026年12月31日 更新内容： 1. 以图搜模板 手里有截图，想找同款模板？点首页顶部搜索框旁的相机图标，选择、拖入或粘贴截图，就能查看相似模板 2. 超级编辑器上线 输入网址或导入本地"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "公告 【旺财作图正版】新增功能更新公告 更新时间：2026年12月31日 更新内容： 1. 以图搜模板 手里有截图，想找同款模板？点首页顶部搜索框旁的相机图标，选择、拖入或粘贴截图，就能查看相似模板 2. 超级编辑器上线 输入网址或导入本地"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "home",
+   "action": "theme",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [
+     "colorAll"
+    ],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [
+     "colorAll"
+    ],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "home",
+   "action": "lang",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "zh zh-TW 简 简体中文 ✓ TW 繁體中文（台灣） HK 繁體中文（香港） EN English VI Tiếng Việt 한 한국어 日 日本語 DE Deutsch ES Español MS Bahasa Melayu LO"
+    ],
+    "msgs": [],
+    "opts": 19,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "zh zh-TW 简 简体中文 ✓ TW 繁體中文（台灣） HK 繁體中文（香港） EN English VI Tiếng Việt 한 한국어 日 日本語 DE Deutsch ES Español MS Bahasa Melayu LO"
+    ],
+    "msgs": [],
+    "opts": 19,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "home",
+   "action": "import",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "模板迁移/导入 一键迁移所有图的填写内容，以及通过“添加模板”保存的多套数据。 一键全部导出 保存到文件，换电脑可导入 导入数据 选择之前导出的 .wcdata 文件 仅包含填写数据和多模板，不包含模板原图、素材加载缓存或登录信息。文件在本"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "模板迁移/导入 一键迁移所有图的填写内容，以及通过“添加模板”保存的多套数据。 一键全部导出 保存到文件，换电脑可导入 导入数据 选择之前导出的 .wcdata 文件 仅包含填写数据和多模板，不包含模板原图、素材加载缓存或登录信息。文件在本"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "home",
+   "action": "search",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "搜索模板 输入关键词，查找具体模板后点击进入"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "搜索模板 输入关键词，查找具体模板后点击进入"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "wallpaper",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "colorpick",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "colorest",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "ios",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "android",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "gettime",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "bcsignal",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "msgpanel",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "random",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "browsermode",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "resetdata",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "editmenu",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "gongshang_page6",
+   "action": "copyimg",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "wallpaper",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "colorpick",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "colorest",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "ios",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "android",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "gettime",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "bcsignal",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "msgpanel",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "random",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "browsermode",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "resetdata",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "editmenu",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "zhifubao_page35",
+   "action": "copyimg",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [
+     "复制成功"
+    ],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [
+     "复制成功"
+    ],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "wallpaper",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "colorpick",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "colorest",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "ios",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "android",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "gettime",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "bcsignal",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "msgpanel",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "random",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "browsermode",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "resetdata",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "editmenu",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "aliPayLiaotian_page1",
+   "action": "copyimg",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [
+     "复制成功"
+    ],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [
+     "复制成功"
+    ],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "wallpaper",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "选择画布背景 自定义背景 仅保存在当前浏览器 · 0/6 添加背景 跟随主题 原始背景 太空 数学 涂鸦 暗金 电玩 雪花 星际猫咪 深海 夜间派对 浅绿涂鸦 彩虹动物园 浅彩魔法 浅彩太空 巴黎 浅彩雪花 浅彩电玩"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "colorpick",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "colorest",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "ios",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "android",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "gettime",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "bcsignal",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "msgpanel",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "random",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "browsermode",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "浏览器样式 选择外观 样式 1 样式 2 样式 3 样式 4 样式 5 无样式 苹果 Safari 白 苹果 Safari 黑 谷歌白 谷歌黑 显示内容 网址 标题 取 消应用到当前图"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "resetdata",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [
+     "恢复默认数据将覆盖当前修改，是否继续？ 取 消恢复默认"
+    ],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "editmenu",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  },
+  {
+   "page": "liaotian_page1",
+   "action": "copyimg",
+   "source": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [
+     "复制成功"
+    ],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "clone": {
+    "present": true,
+    "clicked": true,
+    "modals": [],
+    "msgs": [
+     "复制成功"
+    ],
+    "opts": 0,
+    "lsKeys": [],
+    "errs": []
+   },
+   "diff_fields": []
+  }
+ ],
+ "pair_same": 57
+}

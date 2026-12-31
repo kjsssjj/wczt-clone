@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945 235" width="945" height="235">
+  <defs>
+    <linearGradient id="bar" x2="0" y2="1">
+      <stop offset=".21" stop-color="#272729"/>
+      <stop offset=".7" stop-color="#424044"/>
+      <stop offset="1" stop-color="#4d4a53"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0a50 50 0 0 0 50 50h845a50 50 0 0 0 50-50v235H0Z" fill="url(#bar)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5">
+    <path d="M172 98a17.5 17.5 0 1 0 1 27l17 16"/>
+    <circle cx="471.5" cy="118" r="25.5"/>
+    <path d="M461 118h21m-10.5-10.5v21"/>
+    <rect x="754.5" y="95.5" width="45.5" height="45.5" rx="12"/>
+  </g>
+  <path fill="#fff" d="M186 89c2 10 5 13 15 16-10 2-13 5-15 16-2-11-5-14-15-16 10-3 13-6 15-16Z"/>
+  <g fill="#fff" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif">
+    <text x="777.25" y="127.5" font-family="Arial,sans-serif" font-size="26" font-weight="700">5</text>
+    <text x="166.5" y="183" font-size="26">有问题，尽管问</text>
+    <text x="471.5" y="183" font-size="26">打开新的标签页</text>
+    <text x="777.25" y="183" font-size="26">所有标签页</text>
+  </g>
+</svg>

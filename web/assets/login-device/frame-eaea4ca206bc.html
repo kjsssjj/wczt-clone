@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录安全验证</title><style>body{margin:4px;font:13px system-ui;color:#516174}#challenge{min-height:65px}p{margin:6px 0}button{padding:5px 12px;border:1px solid #bac7d5;border-radius:5px;background:white;color:#193047}</style></head><body><div id="content"><div id="challenge"></div><p id="status" role="status">正在安全验证…</p><button id="retry" type="button" hidden>重新验证</button></div><script type="module">
+const p=new URLSearchParams(location.hash.slice(1)),key=p.get('key'),nonce=p.get('nonce'),status=document.getElementById('status'),target='https://wcz.zb-j.com';
+if(location.origin!==target||parent===window||!/^[A-Za-z0-9_-]{87}$/.test(key||'')||!/^[a-f0-9-]{36}$/.test(nonce||'')){status.textContent='请从登录页面打开'}else{
+const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wc-device-candidate-v1:human-key:'+key)),cData=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const send=data=>parent.postMessage({type:'wc-login-device-human',nonce,cData,...data},target);
+const started=Date.now();let sdkReadyAt;const timing=(event,extra={})=>{if(p.get('diagnostic')==='1')console.info('WC_DEVICE_QA_TIMING',JSON.stringify({event,elapsedMs:Date.now()-started,...extra}))};
+const retry=document.getElementById('retry');let widget,loading=false;
+const recover=()=>{status.textContent='安全验证未完成，请重新尝试';retry.hidden=false};
+window.onDeviceLoginReady=()=>{loading=false;sdkReadyAt=Date.now();timing('sdk-ready');widget=turnstile.render('#challenge',{sitekey:'0x4AAAAAAGFiROB9qhF8FWNs',action:'drawing_login_device',cData,size:innerWidth<310?'compact':'flexible','before-interactive-callback':()=>{timing('interaction-required');status.textContent='请勾选上方“请验证您是真人”';send({phase:'interactive'})},'after-interactive-callback':()=>{timing('interaction-finished');status.textContent='正在确认验证结果…';send({phase:'checking'})},callback:token=>{timing('verified',{challengeAndInteractionMs:Date.now()-sdkReadyAt});retry.hidden=true;status.textContent='安全验证已通过';send({token})},'error-callback':code=>{timing('challenge-error',{errorCode:String(code).slice(0,12)});recover();send({retrying:true,errorCode:String(code).slice(0,12)})},'expired-callback':recover,'timeout-callback':recover})};
+const load=()=>{if(loading)return;loading=true;const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onDeviceLoginReady&render=explicit';script.async=true;script.defer=true;script.onerror=()=>{loading=false;recover()};document.head.append(script)};
+retry.onclick=()=>{retry.hidden=true;status.textContent='正在安全验证…';if(widget!==undefined)turnstile.reset(widget);else load()};
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>send({height:Math.min(300,Math.max(90,document.getElementById('content').scrollHeight+8))})).observe(document.getElementById('content'));
+load();
+}
+</script></body></html>

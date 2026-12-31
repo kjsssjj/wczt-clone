@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-31T00:44:06.864Z",
+ "apply": false,
+ "checked": 9,
+ "same": 6,
+ "diff": [
+  {
+   "file": "_tu_auth_agent-site.json",
+   "ep": "/tu/auth/agent-site",
+   "at": 89,
+   "liveLen": 1602,
+   "curLen": 1540,
+   "liveSnip": "announcementPopupMode\":\"ONCE\",\"browserIcon\":\"\",\"avatar\":\"\",\"loadingLogo\":\"\",\"usesDefaultAnnouncement\":true,\"co",
+   "curSnip": "browserIcon\":\"\",\"avatar\":\"\",\"loadingLogo\":\"\",\"contact\":\"\",\"name\":\"旺财作图正版\",\"logo\":\"/brand/logo-coin-eyes.gif\",\""
+  }
+ ],
+ "na": [
+  {
+   "file": "_api_public_home-floating.json",
+   "ep": "/api/public/home-floating",
+   "note": "源站无此 API（404 或回落 SPA HTML），本地夹具保持不动"
+  },
+  {
+   "file": "_api_public_login-recharge_context.json",
+   "ep": "/api/public/login-recharge/context",
+   "note": "源站无此 API（404 或回落 SPA HTML），本地夹具保持不动"
+  }
+ ],
+ "failed": []
+}

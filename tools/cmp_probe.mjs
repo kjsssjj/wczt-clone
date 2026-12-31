@@ -1,0 +1,18 @@
+import fs from 'fs';
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const sess = JSON.parse(fs.readFileSync('/root/scan/wczt-8.5.5/tools/api_harvest/.session.json','utf8'));
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 1600, height: 950 } });
+await ctx.addInitScript(v => { localStorage.setItem('c9008d17682b448aaefbcb518c293a49', v); }, sess.tokenEnc);
+const p = await ctx.newPage();
+const cdp = await ctx.newCDPSession(p);
+p.on('console', m=>{ if(m.type()==='error') console.log('CERR', m.text().slice(0,120)); });
+p.on('pageerror', e=>console.log('PERR', e.message.slice(0,120)));
+await p.goto('https://wcztnew.com/#/', { waitUntil: 'domcontentloaded', timeout: 90000 });
+await p.waitForTimeout(12000);
+console.log('URL', p.url());
+console.log('TILES', await p.$$eval('.home-tile', e=>e.length).catch(()=>-1));
+console.log('TEXT', (await p.innerText('body')).slice(0,200).replace(/\n+/g,' | '));
+const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
+fs.writeFileSync('/opt/wczt-clone/audit/probe_orig.png', Buffer.from(data, 'base64'));
+await b.close();

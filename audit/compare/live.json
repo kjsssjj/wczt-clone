@@ -1,0 +1,29 @@
+{
+ "login": {
+  "shape": [
+   1440,
+   813
+  ],
+  "mean_abs_diff": 0.24,
+  "gt16_pct": 0.3
+ },
+ "home": {
+  "orig_snapshot": "/root/scan/wczt-8.5.5/explore_home.jpg",
+  "clone": "live/home_clone.png",
+  "mean_abs_diff": 15.0,
+  "gt16_pct": 11.6,
+  "clone_tiles": 120,
+  "clone_imgs_ok": 120,
+  "clone_imgs_total": 120,
+  "note": "原站快照为 06:14 采集，动态倒计时/时钟与缩略图懒加载造成差异"
+ },
+ "clone_home_text_head": "旺财作图正版 共 6734 个模板 ⌕ 搜索模板名称、分类或关键词 · 按空格键搜索 模板迁移/导入 简 主题色 公告 admin 单图收藏 最近使用 我的收藏 全部模版 国内银行 网络钱包 聊天生成 海外银行 加密货币 股票证券 机票酒店",
+ "e2e_accept": {
+  "tiles": 120,
+  "imgs": "120/120",
+  "editor_loaded": true,
+  "reload_keeps_login": true,
+  "console_errors": 0,
+  "http4xx": 0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-31T00:42:04.379Z",
+ "degraded": null,
+ "apply": false,
+ "source_leaves": 6736,
+ "local_leaves": 6736,
+ "new": [],
+ "changed_version": [],
+ "changed_title": [],
+ "removed": [],
+ "missing_file": [],
+ "stale_file": [],
+ "special": [
+  {
+   "code": "UnacMh9Y",
+   "why": "non-object-cfg"
+  }
+ ],
+ "fetched": 0,
+ "fetch_failed": [],
+ "tplFiles": 6523,
+ "path_leaves": 212,
+ "todo": 0,
+ "elapsed_ms": 30124,
+ "summary": {
+  "new": 0,
+  "changed_version": 0,
+  "changed_title": 0,
+  "removed": 0,
+  "missing_file": 0,
+  "stale_file": 0,
+  "special": 1,
+  "path_leaves": 212,
+  "fetched": 0,
+  "fetch_failed": 0
+ }
+}

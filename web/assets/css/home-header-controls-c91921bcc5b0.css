@@ -1,0 +1,75 @@
+
+.home-workspace .home-header div.workspace-search[role=group] {
+  display:flex; align-items:center; container-type:inline-size; box-sizing:border-box;
+  padding:0 4px 0 0; min-width:0; height:42px; overflow:visible; cursor:default;
+  border:1px solid #b5c8e8; border-radius:10px; background:#f8fafd; color:#57677f;
+}
+.home-workspace .home-header div.workspace-search[role=group]:focus-within {box-shadow:0 0 0 2px rgba(59,130,246,.15)}
+html.theme-dark .home-workspace .home-header div.workspace-search[role=group] {background:#172033;border-color:#334155;color:#a2b0c7}
+@media(max-width:760px) {.home-workspace .home-header div.workspace-search[role=group]{height:36px}}
+@media(max-width:900px) {
+  html:is(.wc-mobile-browser,.wc-local-home-preview) .home-workspace.home-workspace--web .home-header div.workspace-search[role=group] {
+    height:38px;gap:0; padding:0 4px 0 0; border-color:var(--home-border,#dfe7f0); border-radius:11px;
+    background:var(--home-surface-strong,#f7f9fc);color:var(--home-muted,#8190a5)
+  }
+}
+.workspace-search-main[data-v-6e8a1843]{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;height:100%;padding:0 4px 0 12px;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}.workspace-search-icon[data-v-6e8a1843]{flex:none;color:#2779ea;font-size:18px}.workspace-search-label[data-v-6e8a1843]{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.workspace-search-hint[data-v-6e8a1843]{flex:none;padding:2px 8px;border:1px solid var(--home-border);border-radius:6px;background:color-mix(in srgb,var(--home-text) 6%,var(--home-surface-strong));color:var(--home-text);font:inherit;font-size:12px;font-weight:600;line-height:18px}.workspace-search .workspace-search-camera[data-v-6e8a1843]{align-self:center;width:34px;height:30px;min-width:0;padding:0;border:0;border-radius:6px;background:transparent;color:var(--home-text)}.workspace-search .workspace-search-camera[data-v-6e8a1843]:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.workspace-search[data-v-6e8a1843] :is(.workspace-search-main,.workspace-search-camera):focus-visible{outline:2px solid #3b82f6;outline-offset:-2px}@container (max-width: 210px){.workspace-search-hint[data-v-6e8a1843]{display:none}}
+
+.home-top__actions > .workspace-toolbar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e1e8f3;
+  border-radius: 10px;
+  background: #fff;
+  color: #34415b;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.home-top__actions > .workspace-toolbar-button:hover,
+.home-top__actions > .workspace-toolbar-button:focus-visible {
+  background: #f5f8ff;
+  border-color: #c9d9ff;
+}
+.home-top__actions > .workspace-toolbar-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .home-top__actions > .workspace-toolbar-button { height: 32px; padding: 0 8px; font-size: 12px; }
+}
+
+
+html.theme-dark .home-top__actions .workspace-toolbar-button {
+  background: #172033 !important;
+  border-color: #334155 !important;
+  color: #e5edf9 !important;
+}
+html.theme-dark .home-top__actions .workspace-toolbar-button:hover,
+html.theme-dark .home-top__actions .workspace-toolbar-button:focus-visible {
+  background: #25334a !important;
+  border-color: #64748b !important;
+  color: #fff !important;
+}
+
+.home-top__actions > .super-editor-launch.workspace-toolbar-button {min-height:0; font-family:inherit;}
+.home-top__actions > .super-editor-launch.workspace-toolbar-button svg {flex-shrink:0}
+@media (max-width:900px){html:is(.wc-mobile-browser, .wc-local-home-preview) .home-workspace.home-workspace--web .home-header .home-top__actions > .workspace-toolbar-button {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    max-width: none;
+    height: 30px;
+    margin: 0;
+    padding: 0 6px;
+    gap: 4px;
+    border-radius: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }}

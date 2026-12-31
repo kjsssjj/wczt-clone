@@ -1,0 +1,231 @@
+{
+ "method": "逐条字符串级证据：对每个 DIFF 文件统计「源站原串 vs 克隆端补丁串」出现次数；wcztnew/wcztdl 残留应≤克隆端注释性引用",
+ "files": {
+  "assets/js/login-risk-353294eef191.js": {
+   "src_len": 12760,
+   "clone_len": 12676,
+   "hits": {
+    "login_api_url": {
+     "src": 1,
+     "clone": 1
+    },
+    "login_origin_const": {
+     "src": 1,
+     "clone": 1
+    },
+    "wcztnew_residual": {
+     "src": 4,
+     "clone": 0
+    },
+    "wcztdl_residual": {
+     "src": 0,
+     "clone": 0
+    }
+   }
+  },
+  "assets/js/login-risk-e97cdf037117.js": {
+   "src_len": 14628,
+   "clone_len": 14544,
+   "hits": {
+    "wcztnew_residual": {
+     "src": 4,
+     "clone": 0
+    },
+    "wcztdl_residual": {
+     "src": 0,
+     "clone": 0
+    }
+   }
+  },
+  "assets/js/main-agency-584a6fe7823a.js": {
+   "src_len": 2084390,
+   "clone_len": 2084019,
+   "hits": {
+    "legacy_asset_base": {
+     "src": 1,
+     "clone": 1
+    },
+    "origin_eq_wcztnew": {
+     "src": 1,
+     "clone": 1
+    },
+    "sm2_pub_swap": {
+     "src": 1,
+     "clone": 1
+    },
+    "td_decrypt_fallback": {
+     "src": 1,
+     "clone": 0
+    },
+    "api_base_array": {
+     "src": 1,
+     "clone": 1
+    },
+    "k9_hardlock": {
+     "src": 1,
+     "clone": 1
+    },
+    "wcztnew_residual": {
+     "src": 21,
+     "clone": 0
+    },
+    "wcztdl_residual": {
+     "src": 2,
+     "clone": 0
+    }
+   }
+  },
+  "assets/js/main-agency-86b106b4a549.js": {
+   "src_len": 2148124,
+   "clone_len": 2147753,
+   "hits": {
+    "legacy_asset_base": {
+     "src": 1,
+     "clone": 1
+    },
+    "origin_eq_wcztnew": {
+     "src": 1,
+     "clone": 1
+    },
+    "sm2_pub_swap": {
+     "src": 1,
+     "clone": 1
+    },
+    "td_decrypt_fallback": {
+     "src": 1,
+     "clone": 0
+    },
+    "api_base_array": {
+     "src": 1,
+     "clone": 1
+    },
+    "k9_hardlock": {
+     "src": 1,
+     "clone": 1
+    },
+    "wcztnew_residual": {
+     "src": 21,
+     "clone": 0
+    },
+    "wcztdl_residual": {
+     "src": 2,
+     "clone": 0
+    }
+   }
+  },
+  "assets/js/main-agency-a9684089e9f0.js": {
+   "src_len": 2148229,
+   "clone_len": 2147858,
+   "hits": {
+    "legacy_asset_base": {
+     "src": 1,
+     "clone": 1
+    },
+    "origin_eq_wcztnew": {
+     "src": 1,
+     "clone": 1
+    },
+    "sm2_pub_swap": {
+     "src": 1,
+     "clone": 1
+    },
+    "td_decrypt_fallback": {
+     "src": 1,
+     "clone": 0
+    },
+    "api_base_array": {
+     "src": 1,
+     "clone": 1
+    },
+    "k9_hardlock": {
+     "src": 1,
+     "clone": 1
+    },
+    "wcztnew_residual": {
+     "src": 21,
+     "clone": 0
+    },
+    "wcztdl_residual": {
+     "src": 2,
+     "clone": 0
+    }
+   }
+  },
+  "assets/js/main-agency-dadb84315a8f.js": {
+   "src_len": 2083150,
+   "clone_len": 2082779,
+   "hits": {
+    "legacy_asset_base": {
+     "src": 1,
+     "clone": 1
+    },
+    "origin_eq_wcztnew": {
+     "src": 1,
+     "clone": 1
+    },
+    "sm2_pub_swap": {
+     "src": 1,
+     "clone": 1
+    },
+    "td_decrypt_fallback": {
+     "src": 1,
+     "clone": 0
+    },
+    "api_base_array": {
+     "src": 1,
+     "clone": 1
+    },
+    "k9_hardlock": {
+     "src": 1,
+     "clone": 1
+    },
+    "wcztnew_residual": {
+     "src": 21,
+     "clone": 0
+    },
+    "wcztdl_residual": {
+     "src": 2,
+     "clone": 0
+    }
+   }
+  },
+  "assets/js/main-e5f981af.js": {
+   "src_len": 2058991,
+   "clone_len": 2058762,
+   "hits": {
+    "legacy_asset_base": {
+     "src": 1,
+     "clone": 1
+    },
+    "origin_eq_wcztnew": {
+     "src": 1,
+     "clone": 1
+    },
+    "sm2_pub_swap": {
+     "src": 1,
+     "clone": 1
+    },
+    "td_decrypt_fallback": {
+     "src": 1,
+     "clone": 0
+    },
+    "api_base_array": {
+     "src": 1,
+     "clone": 1
+    },
+    "k9_hardlock": {
+     "src": 1,
+     "clone": 1
+    },
+    "wcztnew_residual": {
+     "src": 15,
+     "clone": 0
+    },
+    "wcztdl_residual": {
+     "src": 1,
+     "clone": 0
+    }
+   }
+  }
+ }
+}

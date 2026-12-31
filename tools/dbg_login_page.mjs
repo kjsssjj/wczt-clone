@@ -1,0 +1,12 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+const logs=[]; p.on('console', m=>logs.push(m.type()+': '+m.text().slice(0,200))); p.on('pageerror', e=>logs.push('PAGEERR '+e.message.slice(0,200)));
+p.on('response', r=>{ if(r.status()>=400) logs.push('HTTP '+r.status()+' '+r.url().slice(-70)); });
+await p.goto('https://wcz.zb-j.com/#/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(6000);
+console.log('URL', p.url());
+console.log('INPUTS', await p.$$eval('input', a=>a.map(i=>i.placeholder+'|'+i.type)));
+console.log('TEXT', (await p.innerText('body')).slice(0,300).replace(/\n/g,' / '));
+console.log('LOGS', logs.slice(0,10).join(' ; '));
+await b.close();

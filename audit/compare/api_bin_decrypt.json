@@ -1,0 +1,36 @@
+{
+ "at": "2026-12-31T00:44:13.381Z",
+ "template": "VYTe1DHi",
+ "orig": {
+  "keys": [
+   "createTime",
+   "createUser",
+   "id",
+   "imageVersion",
+   "imagesData",
+   "imagesId",
+   "version"
+  ],
+  "version": "2de4c42ae33b",
+  "imagesDataLen": 170934
+ },
+ "clone": {
+  "keys": [
+   "createTime",
+   "createUser",
+   "id",
+   "imageVersion",
+   "imagesData",
+   "imagesId",
+   "version"
+  ],
+  "status": 200,
+  "bytes": 103984,
+  "plainLen": 172028,
+  "version": "2de4c42ae33b",
+  "imageVersion": "2de4c42ae33b",
+  "id": 603783714362627200,
+  "createUser": 1,
+  "createTime": 1721185255000
+ }
+}

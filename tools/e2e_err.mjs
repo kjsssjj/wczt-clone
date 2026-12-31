@@ -1,0 +1,18 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1600, height: 950 } });
+p.on('pageerror', e=>console.log('PAGEERR', e.message, '\n', (e.stack||'').split('\n').slice(0,6).join('\n')));
+await p.goto('https://wcz.zb-j.com/#/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(4000);
+await p.fill('input[placeholder="请输入账号"]', 'admin');
+await p.fill('input[placeholder="请输入密码"]', '12345678');
+for (const c of await p.$$('input[type=checkbox]')) await c.check({force:true}).catch(()=>{});
+await p.click('button:has-text("登 录")');
+await p.waitForTimeout(2500);
+await p.click('button:has-text("确 定")').catch(()=>{});
+await p.waitForTimeout(5000);
+console.log('tiles', await p.$$eval('.home-tile', e=>e.length), 'link', await p.$eval('.home-tile', e=>e.outerHTML.slice(0,300)).catch(()=>'none'));
+await p.click('.home-tile');
+await p.waitForTimeout(5000);
+console.log('URL', p.url());
+await b.close();

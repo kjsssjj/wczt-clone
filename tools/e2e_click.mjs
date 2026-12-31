@@ -1,0 +1,25 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1600, height: 950 } });
+const net=[]; p.on('response', async r=>{ const u=r.url(); if(u.includes('/tu/')||u.includes('/api/')) net.push(r.status()+' '+r.request().method()+' '+u.replace('https://wcz.zb-j.com','').slice(0,80)+' '+(r.headers()['content-length']||'')); });
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,300))); p.on('console', m=>{ if(m.type()==='error') errs.push('C:'+m.text().slice(0,200)); });
+await p.goto('https://wcz.zb-j.com/#/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(4000);
+await p.fill('input[placeholder="请输入账号"]', 'admin');
+await p.fill('input[placeholder="请输入密码"]', '12345678');
+for (const c of await p.$$('input[type=checkbox]')) await c.check({force:true}).catch(()=>{});
+await p.click('button:has-text("登 录")');
+await p.waitForTimeout(2500);
+await p.click('button:has-text("确 定")').catch(()=>{});
+await p.waitForTimeout(6000);
+console.log('imgs', await p.$$eval('img', els=>els.length));
+console.log('sample', await p.$$eval('img', els=>els.slice(0,4).map(e=>e.getAttribute('src')+' | '+e.className)));
+// click the first template card image
+await p.click('.home-tile');
+await p.waitForTimeout(7000);
+console.log('URL', p.url());
+console.log('TEXT', (await p.innerText('body')).slice(0,200).replace(/\n+/g,' | '));
+console.log('NET', [...new Set(net)].slice(-8).join('\n'));
+console.log('ERRS', errs.slice(-6).join('\n'));
+await p.screenshot({ path: '/opt/wczt-clone/audit/e2e_5_editor.png' });
+await b.close();

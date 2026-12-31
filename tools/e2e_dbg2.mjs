@@ -1,0 +1,16 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1600, height: 950 } });
+await p.addInitScript(()=>{ window.addEventListener('unhandledrejection', e=>console.error('UNHANDLED', (e.reason&&e.reason.stack)||String(e.reason))); });
+p.on('console', m=>{ if(['error','warning'].includes(m.type())) console.log('C['+m.type()+']', m.text().slice(0,400)); });
+p.on('pageerror', e=>console.log('PAGEERR', e.message.slice(0,200),(e.stack||'').split('\n').slice(1,4).join(' | ')));
+await p.goto('https://wcz.zb-j.com/#/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(4000);
+await p.fill('input[placeholder="请输入账号"]', 'admin');
+await p.fill('input[placeholder="请输入密码"]', '12345678');
+for (const c of await p.$$('input[type=checkbox]')) await c.check({force:true}).catch(()=>{});
+await p.click('button:has-text("登 录")');
+await p.waitForTimeout(7000);
+console.log('URL', p.url());
+console.log('TEXT', (await p.innerText('body')).slice(0,200).replace(/\n+/g,' | '));
+await b.close();

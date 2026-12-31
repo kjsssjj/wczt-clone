@@ -1,0 +1,12 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const logs=[]; p.on('console', m=>logs.push(m.type()+': '+m.text().slice(0,200))); p.on('pageerror', e=>logs.push('ERR '+String(e).slice(0,300)));
+await p.goto('https://wcz.zb-j.com/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(6000);
+console.log('URL', p.url());
+console.log('TEXT', (await p.innerText('body')).slice(0,500).replace(/\n+/g,' | '));
+console.log('INPUTS', await p.$$eval('input', els=>els.map(e=>({t:e.type,n:e.name,ph:e.placeholder,id:e.id}))));
+console.log('LOGS', logs.slice(0,15).join('\n'));
+await p.screenshot({ path: '/opt/wczt-clone/audit/e2e_1.png' });
+await b.close();

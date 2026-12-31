@@ -1,0 +1,21 @@
+# 大体积素材与抓包数据不入库
+/data/
+/net/
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+
+# 备份文件
+*.bak
+*.bak-*
+*.orig
+
+# 审计过程产物（截图可由 run_audit.sh 重新生成）
+audit/compare/pages/
+audit/compare/pages_v1/
+audit/compare/phantom_wallpapers/
+audit/compare/run/
+*.b64
+*.wcdata

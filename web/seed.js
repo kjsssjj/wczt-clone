@@ -1,0 +1,1 @@
+(function(){try{var K='96eec3e6ed344143bec7a5c13ee76a37';if(localStorage.getItem(K))return;var x=new XMLHttpRequest();x.open('GET','/seed.json',false);x.send();if(x.status!==200)return;var d=JSON.parse(x.responseText);for(var k in d){try{localStorage.setItem(k,typeof d[k]==='string'?d[k]:JSON.stringify(d[k]))}catch(e){}}}catch(e){console.warn('seed failed',e)}})();

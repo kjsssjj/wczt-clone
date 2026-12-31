@@ -1,0 +1,1910 @@
+[
+ {
+  "code": "aliPayLiaotian_page1",
+  "sim": 0.9167,
+  "raw_sim": 0.8333,
+  "olen": 11,
+  "clen": 13,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "browser_page1",
+  "sim": 0.963,
+  "raw_sim": 0.8519,
+  "olen": 26,
+  "clen": 28,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi1_page10",
+  "sim": 0.9231,
+  "raw_sim": 0.8462,
+  "olen": 12,
+  "clen": 14,
+  "n": 0,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi1_page2",
+  "sim": 0.9918,
+  "raw_sim": 0.9672,
+  "olen": 121,
+  "clen": 123,
+  "n": 9,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi1_page3",
+  "sim": 0.9091,
+  "raw_sim": 0.8182,
+  "olen": 10,
+  "clen": 12,
+  "n": 0,
+  "imgs": 9
+ },
+ {
+  "code": "dingzhi1_page4",
+  "sim": 0.9444,
+  "raw_sim": 0.8889,
+  "olen": 17,
+  "clen": 19,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi1_page5",
+  "sim": 0.9912,
+  "raw_sim": 0.9558,
+  "olen": 112,
+  "clen": 114,
+  "n": 10,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi1_page6",
+  "sim": 0.9412,
+  "raw_sim": 0.8824,
+  "olen": 16,
+  "clen": 18,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi1_page7",
+  "sim": 0.9921,
+  "raw_sim": 0.9683,
+  "olen": 125,
+  "clen": 127,
+  "n": 10,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi1_page8",
+  "sim": 0.9412,
+  "raw_sim": 0.8824,
+  "olen": 16,
+  "clen": 18,
+  "n": 2,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi1_page9",
+  "sim": 0.9474,
+  "raw_sim": 0.8947,
+  "olen": 18,
+  "clen": 20,
+  "n": 2,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi10_page1",
+  "sim": 0.9545,
+  "raw_sim": 0.9091,
+  "olen": 21,
+  "clen": 23,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi2_page1",
+  "sim": 0.9231,
+  "raw_sim": 0.8462,
+  "olen": 12,
+  "clen": 14,
+  "n": 0,
+  "imgs": 9
+ },
+ {
+  "code": "dingzhi3_page1",
+  "sim": 0.9565,
+  "raw_sim": 0.913,
+  "olen": 22,
+  "clen": 24,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi3_page2",
+  "sim": 0.9946,
+  "raw_sim": 0.9783,
+  "olen": 183,
+  "clen": 185,
+  "n": 10,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi3_page3",
+  "sim": 0.95,
+  "raw_sim": 0.9,
+  "olen": 19,
+  "clen": 21,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi4_page1",
+  "sim": 0.9565,
+  "raw_sim": 0.913,
+  "olen": 22,
+  "clen": 24,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi4_page2",
+  "sim": 0.9677,
+  "raw_sim": 0.9355,
+  "olen": 30,
+  "clen": 32,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi4_page3",
+  "sim": 0.9921,
+  "raw_sim": 0.9683,
+  "olen": 125,
+  "clen": 127,
+  "n": 10,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi5_page1",
+  "sim": 0.9583,
+  "raw_sim": 0.9167,
+  "olen": 23,
+  "clen": 25,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi5_page2",
+  "sim": 0.9756,
+  "raw_sim": 0.9512,
+  "olen": 40,
+  "clen": 42,
+  "n": 5,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi5_page3",
+  "sim": 0.9545,
+  "raw_sim": 0.9091,
+  "olen": 21,
+  "clen": 23,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi6_page1",
+  "sim": 0.9091,
+  "raw_sim": 0.8182,
+  "olen": 10,
+  "clen": 12,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi7_page1",
+  "sim": 0.8333,
+  "raw_sim": 0.6667,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "dingzhi7_page2",
+  "sim": 0.9286,
+  "raw_sim": 0.8571,
+  "olen": 13,
+  "clen": 15,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi7_page3",
+  "sim": 0.9412,
+  "raw_sim": 0.8824,
+  "olen": 16,
+  "clen": 18,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "dingzhi8_page1",
+  "sim": 0.9677,
+  "raw_sim": 0.9355,
+  "olen": 30,
+  "clen": 32,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi8_page2",
+  "sim": 0.9677,
+  "raw_sim": 0.9355,
+  "olen": 30,
+  "clen": 32,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "dingzhi9_page1",
+  "sim": 0.9333,
+  "raw_sim": 0.8667,
+  "olen": 14,
+  "clen": 16,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "douyin_page2",
+  "sim": 0.9848,
+  "raw_sim": 0.9545,
+  "olen": 65,
+  "clen": 67,
+  "n": 5,
+  "imgs": 10
+ },
+ {
+  "code": "douyin_page5",
+  "sim": 0.9948,
+  "raw_sim": 0.9635,
+  "olen": 191,
+  "clen": 193,
+  "n": 11,
+  "imgs": 8
+ },
+ {
+  "code": "duanxi_page1",
+  "sim": 0.9231,
+  "raw_sim": 0.8462,
+  "olen": 12,
+  "clen": 14,
+  "n": 2,
+  "imgs": 9
+ },
+ {
+  "code": "duanxi_page2",
+  "sim": 0.9412,
+  "raw_sim": 0.8824,
+  "olen": 16,
+  "clen": 18,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "duanxi_page3",
+  "sim": 0.9333,
+  "raw_sim": 0.8667,
+  "olen": 14,
+  "clen": 16,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "duanxi_page4",
+  "sim": 0.95,
+  "raw_sim": 0.9,
+  "olen": 19,
+  "clen": 21,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "duanxi_page5",
+  "sim": 0.9333,
+  "raw_sim": 0.8667,
+  "olen": 14,
+  "clen": 16,
+  "n": 2,
+  "imgs": 8
+ },
+ {
+  "code": "duanxi_page6",
+  "sim": 0.9474,
+  "raw_sim": 0.8947,
+  "olen": 18,
+  "clen": 20,
+  "n": 2,
+  "imgs": 8
+ },
+ {
+  "code": "duanxi_page7",
+  "sim": 0.9333,
+  "raw_sim": 0.8667,
+  "olen": 14,
+  "clen": 16,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "gongshang_page1",
+  "sim": 0.9944,
+  "raw_sim": 0.9719,
+  "olen": 177,
+  "clen": 179,
+  "n": 16,
+  "imgs": 8
+ },
+ {
+  "code": "gongshang_page2",
+  "sim": 0.9931,
+  "raw_sim": 0.9375,
+  "olen": 143,
+  "clen": 145,
+  "n": 12,
+  "imgs": 7
+ },
+ {
+  "code": "gongshang_page3",
+  "sim": 0.994,
+  "raw_sim": 0.9461,
+  "olen": 166,
+  "clen": 168,
+  "n": 14,
+  "imgs": 7
+ },
+ {
+  "code": "gongshang_page4",
+  "sim": 0.9884,
+  "raw_sim": 0.8953,
+  "olen": 85,
+  "clen": 87,
+  "n": 7,
+  "imgs": 7
+ },
+ {
+  "code": "gongshang_page5",
+  "sim": 0.9921,
+  "raw_sim": 0.9683,
+  "olen": 125,
+  "clen": 127,
+  "n": 11,
+  "imgs": 10
+ },
+ {
+  "code": "gongshang_page6",
+  "sim": 0.9999,
+  "raw_sim": 0.0258,
+  "olen": 7085,
+  "clen": 7087,
+  "n": 12,
+  "imgs": 308
+ },
+ {
+  "code": "gongshangBrowser_page1",
+  "sim": 1.0,
+  "raw_sim": 1.0,
+  "olen": 201,
+  "clen": 201,
+  "n": 20,
+  "imgs": 3
+ },
+ {
+  "code": "gongshangBrowser_page2",
+  "sim": 1.0,
+  "raw_sim": 1.0,
+  "olen": 123,
+  "clen": 123,
+  "n": 16,
+  "imgs": 3
+ },
+ {
+  "code": "gongshangBrowser_page3",
+  "sim": 1.0,
+  "raw_sim": 0.9891,
+  "olen": 183,
+  "clen": 183,
+  "n": 15,
+  "imgs": 3
+ },
+ {
+  "code": "gongshangBrowser_page4",
+  "sim": 1.0,
+  "raw_sim": 1.0,
+  "olen": 133,
+  "clen": 133,
+  "n": 13,
+  "imgs": 3
+ },
+ {
+  "code": "guangda_page1",
+  "sim": 0.973,
+  "raw_sim": 0.9459,
+  "olen": 36,
+  "clen": 38,
+  "n": 2,
+  "imgs": 9
+ },
+ {
+  "code": "guangda_page2",
+  "sim": 0.9906,
+  "raw_sim": 0.9151,
+  "olen": 105,
+  "clen": 107,
+  "n": 9,
+  "imgs": 7
+ },
+ {
+  "code": "guangda_page3",
+  "sim": 0.9921,
+  "raw_sim": 0.9286,
+  "olen": 125,
+  "clen": 127,
+  "n": 10,
+  "imgs": 7
+ },
+ {
+  "code": "huafei_page1",
+  "sim": 0.9932,
+  "raw_sim": 0.9392,
+  "olen": 147,
+  "clen": 149,
+  "n": 7,
+  "imgs": 7
+ },
+ {
+  "code": "huafei_page2",
+  "sim": 0.9947,
+  "raw_sim": 0.9465,
+  "olen": 186,
+  "clen": 188,
+  "n": 11,
+  "imgs": 7
+ },
+ {
+  "code": "jianshe_page1",
+  "sim": 0.9915,
+  "raw_sim": 0.9145,
+  "olen": 116,
+  "clen": 118,
+  "n": 10,
+  "imgs": 7
+ },
+ {
+  "code": "jianshe_page2",
+  "sim": 0.9926,
+  "raw_sim": 0.9265,
+  "olen": 135,
+  "clen": 137,
+  "n": 11,
+  "imgs": 6
+ },
+ {
+  "code": "jianshe_page3",
+  "sim": 0.9917,
+  "raw_sim": 0.9256,
+  "olen": 120,
+  "clen": 122,
+  "n": 11,
+  "imgs": 6
+ },
+ {
+  "code": "jianshe_page4",
+  "sim": 0.989,
+  "raw_sim": 0.9341,
+  "olen": 90,
+  "clen": 92,
+  "n": 8,
+  "imgs": 7
+ },
+ {
+  "code": "jianshe_page5",
+  "sim": 0.9706,
+  "raw_sim": 0.8824,
+  "olen": 33,
+  "clen": 35,
+  "n": 3,
+  "imgs": 8
+ },
+ {
+  "code": "jianshe_page6",
+  "sim": 0.9901,
+  "raw_sim": 0.9109,
+  "olen": 100,
+  "clen": 102,
+  "n": 9,
+  "imgs": 9
+ },
+ {
+  "code": "jianshe_page7",
+  "sim": 0.987,
+  "raw_sim": 0.8961,
+  "olen": 76,
+  "clen": 78,
+  "n": 8,
+  "imgs": 6
+ },
+ {
+  "code": "jianshe_page8",
+  "sim": 0.9815,
+  "raw_sim": 0.9259,
+  "olen": 53,
+  "clen": 55,
+  "n": 4,
+  "imgs": 7
+ },
+ {
+  "code": "jiaotong_page1",
+  "sim": 0.9815,
+  "raw_sim": 0.9259,
+  "olen": 53,
+  "clen": 55,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "jiaotong_page2",
+  "sim": 0.9942,
+  "raw_sim": 0.9535,
+  "olen": 171,
+  "clen": 173,
+  "n": 12,
+  "imgs": 8
+ },
+ {
+  "code": "jiaotong_page3",
+  "sim": 0.9939,
+  "raw_sim": 0.9512,
+  "olen": 163,
+  "clen": 165,
+  "n": 11,
+  "imgs": 6
+ },
+ {
+  "code": "jiaotong_page4",
+  "sim": 0.9916,
+  "raw_sim": 0.916,
+  "olen": 118,
+  "clen": 120,
+  "n": 9,
+  "imgs": 7
+ },
+ {
+  "code": "jiaotong_page5",
+  "sim": 0.9762,
+  "raw_sim": 0.9048,
+  "olen": 41,
+  "clen": 43,
+  "n": 4,
+  "imgs": 7
+ },
+ {
+  "code": "liaotian_page1",
+  "sim": 0.9444,
+  "raw_sim": 0.7778,
+  "olen": 17,
+  "clen": 19,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "liaotian_page2",
+  "sim": 0.9583,
+  "raw_sim": 0.8333,
+  "olen": 23,
+  "clen": 25,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "liushui_page1",
+  "sim": 0.9655,
+  "raw_sim": 0.8966,
+  "olen": 28,
+  "clen": 30,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "liushui_page2",
+  "sim": 0.875,
+  "raw_sim": 0.625,
+  "olen": 7,
+  "clen": 9,
+  "n": 1,
+  "imgs": 6
+ },
+ {
+  "code": "liushui_page3",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "liushui_page4",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "liushui_page5",
+  "sim": 0.9167,
+  "raw_sim": 0.75,
+  "olen": 11,
+  "clen": 13,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "liushui_page6",
+  "sim": 0.9688,
+  "raw_sim": 0.9375,
+  "olen": 31,
+  "clen": 33,
+  "n": 3,
+  "imgs": 8
+ },
+ {
+  "code": "malaixiya_page1",
+  "sim": 0.9655,
+  "raw_sim": 0.931,
+  "olen": 28,
+  "clen": 30,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "malaixiya_page2",
+  "sim": 0.8333,
+  "raw_sim": 0.6667,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 7
+ },
+ {
+  "code": "minshen_page1",
+  "sim": 0.9908,
+  "raw_sim": 0.9358,
+  "olen": 108,
+  "clen": 110,
+  "n": 9,
+  "imgs": 8
+ },
+ {
+  "code": "minshen_page2",
+  "sim": 0.9908,
+  "raw_sim": 0.9266,
+  "olen": 108,
+  "clen": 110,
+  "n": 9,
+  "imgs": 8
+ },
+ {
+  "code": "minshen_page3",
+  "sim": 0.9909,
+  "raw_sim": 0.9364,
+  "olen": 109,
+  "clen": 111,
+  "n": 9,
+  "imgs": 8
+ },
+ {
+  "code": "nongye_page1",
+  "sim": 0.9901,
+  "raw_sim": 0.9208,
+  "olen": 100,
+  "clen": 102,
+  "n": 9,
+  "imgs": 8
+ },
+ {
+  "code": "nongye_page2",
+  "sim": 0.9917,
+  "raw_sim": 0.9339,
+  "olen": 120,
+  "clen": 122,
+  "n": 11,
+  "imgs": 7
+ },
+ {
+  "code": "nongye_page3",
+  "sim": 0.9918,
+  "raw_sim": 0.9426,
+  "olen": 121,
+  "clen": 123,
+  "n": 11,
+  "imgs": 7
+ },
+ {
+  "code": "nongye_page4",
+  "sim": 0.9897,
+  "raw_sim": 0.9175,
+  "olen": 96,
+  "clen": 98,
+  "n": 8,
+  "imgs": 8
+ },
+ {
+  "code": "nongye_page5",
+  "sim": 0.9903,
+  "raw_sim": 0.9223,
+  "olen": 102,
+  "clen": 104,
+  "n": 8,
+  "imgs": 8
+ },
+ {
+  "code": "ok_page1",
+  "sim": 0.9884,
+  "raw_sim": 0.9651,
+  "olen": 85,
+  "clen": 87,
+  "n": 13,
+  "imgs": 7
+ },
+ {
+  "code": "ok_page10",
+  "sim": 0.9853,
+  "raw_sim": 0.8824,
+  "olen": 67,
+  "clen": 69,
+  "n": 4,
+  "imgs": 6
+ },
+ {
+  "code": "ok_page2",
+  "sim": 0.9905,
+  "raw_sim": 0.9714,
+  "olen": 104,
+  "clen": 106,
+  "n": 17,
+  "imgs": 7
+ },
+ {
+  "code": "ok_page3",
+  "sim": 0.9907,
+  "raw_sim": 0.9722,
+  "olen": 107,
+  "clen": 109,
+  "n": 15,
+  "imgs": 7
+ },
+ {
+  "code": "ok_page4",
+  "sim": 0.9921,
+  "raw_sim": 0.9764,
+  "olen": 126,
+  "clen": 128,
+  "n": 19,
+  "imgs": 7
+ },
+ {
+  "code": "ok_page5",
+  "sim": 0.9889,
+  "raw_sim": 0.9667,
+  "olen": 89,
+  "clen": 91,
+  "n": 11,
+  "imgs": 7
+ },
+ {
+  "code": "ok_page6",
+  "sim": 0.993,
+  "raw_sim": 0.979,
+  "olen": 142,
+  "clen": 144,
+  "n": 19,
+  "imgs": 7
+ },
+ {
+  "code": "ok_page7",
+  "sim": 0.9818,
+  "raw_sim": 0.8727,
+  "olen": 54,
+  "clen": 56,
+  "n": 4,
+  "imgs": 6
+ },
+ {
+  "code": "ok_page8",
+  "sim": 0.9818,
+  "raw_sim": 0.8545,
+  "olen": 54,
+  "clen": 56,
+  "n": 4,
+  "imgs": 6
+ },
+ {
+  "code": "ok_page9",
+  "sim": 0.9836,
+  "raw_sim": 0.9508,
+  "olen": 60,
+  "clen": 62,
+  "n": 7,
+  "imgs": 7
+ },
+ {
+  "code": "pufa_page1",
+  "sim": 0.9167,
+  "raw_sim": 0.75,
+  "olen": 11,
+  "clen": 13,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "pufa_page2",
+  "sim": 0.9949,
+  "raw_sim": 0.9594,
+  "olen": 196,
+  "clen": 198,
+  "n": 15,
+  "imgs": 10
+ },
+ {
+  "code": "pufa_page3",
+  "sim": 0.9912,
+  "raw_sim": 0.9737,
+  "olen": 113,
+  "clen": 115,
+  "n": 9,
+  "imgs": 9
+ },
+ {
+  "code": "pufa_page4",
+  "sim": 0.8333,
+  "raw_sim": 0.6667,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "qqliaotian_page1",
+  "sim": 0.9286,
+  "raw_sim": 0.7143,
+  "olen": 13,
+  "clen": 15,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "shuziqianbao_page1",
+  "sim": 0.9778,
+  "raw_sim": 0.9111,
+  "olen": 44,
+  "clen": 46,
+  "n": 5,
+  "imgs": 8
+ },
+ {
+  "code": "shuziqianbao_page10",
+  "sim": 0.98,
+  "raw_sim": 0.92,
+  "olen": 49,
+  "clen": 51,
+  "n": 4,
+  "imgs": 7
+ },
+ {
+  "code": "shuziqianbao_page2",
+  "sim": 0.9943,
+  "raw_sim": 0.9543,
+  "olen": 174,
+  "clen": 176,
+  "n": 10,
+  "imgs": 8
+ },
+ {
+  "code": "shuziqianbao_page3",
+  "sim": 0.9922,
+  "raw_sim": 0.9302,
+  "olen": 128,
+  "clen": 130,
+  "n": 8,
+  "imgs": 8
+ },
+ {
+  "code": "shuziqianbao_page4",
+  "sim": 0.9811,
+  "raw_sim": 0.9245,
+  "olen": 52,
+  "clen": 54,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "shuziqianbao_page5",
+  "sim": 0.9881,
+  "raw_sim": 0.9762,
+  "olen": 83,
+  "clen": 85,
+  "n": 6,
+  "imgs": 8
+ },
+ {
+  "code": "shuziqianbao_page6",
+  "sim": 0.9851,
+  "raw_sim": 0.9552,
+  "olen": 66,
+  "clen": 68,
+  "n": 4,
+  "imgs": 7
+ },
+ {
+  "code": "shuziqianbao_page7",
+  "sim": 0.9688,
+  "raw_sim": 0.9062,
+  "olen": 31,
+  "clen": 33,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "shuziqianbao_page8",
+  "sim": 0.9792,
+  "raw_sim": 0.9375,
+  "olen": 47,
+  "clen": 49,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "shuziqianbao_page9",
+  "sim": 0.9881,
+  "raw_sim": 0.9643,
+  "olen": 83,
+  "clen": 85,
+  "n": 6,
+  "imgs": 7
+ },
+ {
+  "code": "taobaoliaotan_page1",
+  "sim": 0.9286,
+  "raw_sim": 0.7857,
+  "olen": 13,
+  "clen": 15,
+  "n": 2,
+  "imgs": 7
+ },
+ {
+  "code": "weixin_page1",
+  "sim": 0.9615,
+  "raw_sim": 0.8846,
+  "olen": 25,
+  "clen": 27,
+  "n": 3,
+  "imgs": 10
+ },
+ {
+  "code": "weixin_page10",
+  "sim": 0.9868,
+  "raw_sim": 0.9342,
+  "olen": 75,
+  "clen": 77,
+  "n": 6,
+  "imgs": 6
+ },
+ {
+  "code": "weixin_page11",
+  "sim": 0.9919,
+  "raw_sim": 0.9113,
+  "olen": 123,
+  "clen": 125,
+  "n": 8,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page12",
+  "sim": 0.9878,
+  "raw_sim": 0.8902,
+  "olen": 81,
+  "clen": 83,
+  "n": 5,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page13",
+  "sim": 0.9952,
+  "raw_sim": 0.899,
+  "olen": 207,
+  "clen": 209,
+  "n": 14,
+  "imgs": 9
+ },
+ {
+  "code": "weixin_page14",
+  "sim": 0.9944,
+  "raw_sim": 0.9556,
+  "olen": 179,
+  "clen": 181,
+  "n": 12,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page15",
+  "sim": 0.9836,
+  "raw_sim": 0.918,
+  "olen": 60,
+  "clen": 62,
+  "n": 6,
+  "imgs": 7
+ },
+ {
+  "code": "weixin_page16",
+  "sim": 0.9936,
+  "raw_sim": 0.9554,
+  "olen": 156,
+  "clen": 158,
+  "n": 10,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page17",
+  "sim": 0.9885,
+  "raw_sim": 0.9195,
+  "olen": 86,
+  "clen": 88,
+  "n": 7,
+  "imgs": 7
+ },
+ {
+  "code": "weixin_page18",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 7
+ },
+ {
+  "code": "weixin_page19",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 7
+ },
+ {
+  "code": "weixin_page2",
+  "sim": 0.9907,
+  "raw_sim": 0.9439,
+  "olen": 106,
+  "clen": 108,
+  "n": 7,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page20",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 7
+ },
+ {
+  "code": "weixin_page21",
+  "sim": 0.8333,
+  "raw_sim": 0.3333,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "weixin_page22",
+  "sim": 0.9881,
+  "raw_sim": 0.8929,
+  "olen": 83,
+  "clen": 85,
+  "n": 8,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page23",
+  "sim": 0.9545,
+  "raw_sim": 0.8182,
+  "olen": 21,
+  "clen": 23,
+  "n": 2,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page24",
+  "sim": 0.9948,
+  "raw_sim": 0.9529,
+  "olen": 190,
+  "clen": 192,
+  "n": 12,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page25",
+  "sim": 0.9901,
+  "raw_sim": 0.9208,
+  "olen": 100,
+  "clen": 102,
+  "n": 5,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page26",
+  "sim": 0.9167,
+  "raw_sim": 0.6667,
+  "olen": 11,
+  "clen": 13,
+  "n": 1,
+  "imgs": 6
+ },
+ {
+  "code": "weixin_page3",
+  "sim": 0.9722,
+  "raw_sim": 0.8889,
+  "olen": 35,
+  "clen": 37,
+  "n": 3,
+  "imgs": 9
+ },
+ {
+  "code": "weixin_page4",
+  "sim": 0.9908,
+  "raw_sim": 0.9174,
+  "olen": 108,
+  "clen": 110,
+  "n": 7,
+  "imgs": 9
+ },
+ {
+  "code": "weixin_page5",
+  "sim": 0.9898,
+  "raw_sim": 0.9082,
+  "olen": 97,
+  "clen": 99,
+  "n": 7,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page6",
+  "sim": 0.9891,
+  "raw_sim": 0.9022,
+  "olen": 91,
+  "clen": 93,
+  "n": 6,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page7",
+  "sim": 0.9935,
+  "raw_sim": 0.9416,
+  "olen": 153,
+  "clen": 155,
+  "n": 9,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page8",
+  "sim": 0.9951,
+  "raw_sim": 0.9563,
+  "olen": 205,
+  "clen": 207,
+  "n": 11,
+  "imgs": 8
+ },
+ {
+  "code": "weixin_page9",
+  "sim": 0.9898,
+  "raw_sim": 0.898,
+  "olen": 97,
+  "clen": 99,
+  "n": 6,
+  "imgs": 8
+ },
+ {
+  "code": "whats_page1",
+  "sim": 1.0,
+  "raw_sim": 1.0,
+  "olen": 8,
+  "clen": 8,
+  "n": 1,
+  "imgs": 3
+ },
+ {
+  "code": "whats_page13",
+  "sim": 0.9583,
+  "raw_sim": 0.8333,
+  "olen": 23,
+  "clen": 25,
+  "n": 4,
+  "imgs": 9
+ },
+ {
+  "code": "whats_page2",
+  "sim": 0.963,
+  "raw_sim": 0.8519,
+  "olen": 26,
+  "clen": 28,
+  "n": 2,
+  "imgs": 9
+ },
+ {
+  "code": "whats_page3",
+  "sim": 0.9375,
+  "raw_sim": 0.75,
+  "olen": 15,
+  "clen": 17,
+  "n": 2,
+  "imgs": 9
+ },
+ {
+  "code": "whats_page4",
+  "sim": 0.9375,
+  "raw_sim": 0.75,
+  "olen": 15,
+  "clen": 17,
+  "n": 2,
+  "imgs": 8
+ },
+ {
+  "code": "whats_page5",
+  "sim": 0.9286,
+  "raw_sim": 0.7143,
+  "olen": 13,
+  "clen": 15,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "whats_page6",
+  "sim": 0.8333,
+  "raw_sim": 0.3333,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 7
+ },
+ {
+  "code": "whats_page7",
+  "sim": 0.9444,
+  "raw_sim": 0.7778,
+  "olen": 17,
+  "clen": 19,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "whats_page8",
+  "sim": 0.95,
+  "raw_sim": 0.8,
+  "olen": 19,
+  "clen": 21,
+  "n": 3,
+  "imgs": 8
+ },
+ {
+  "code": "whats_page9",
+  "sim": 0.9444,
+  "raw_sim": 0.7778,
+  "olen": 17,
+  "clen": 19,
+  "n": 2,
+  "imgs": 8
+ },
+ {
+  "code": "xingye_page1",
+  "sim": 0.9878,
+  "raw_sim": 0.9146,
+  "olen": 81,
+  "clen": 83,
+  "n": 5,
+  "imgs": 8
+ },
+ {
+  "code": "xingye_page3",
+  "sim": 0.9643,
+  "raw_sim": 0.8571,
+  "olen": 27,
+  "clen": 29,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "xingye_page4",
+  "sim": 0.9878,
+  "raw_sim": 0.9146,
+  "olen": 81,
+  "clen": 83,
+  "n": 5,
+  "imgs": 8
+ },
+ {
+  "code": "youzheng_page1",
+  "sim": 0.9916,
+  "raw_sim": 0.9412,
+  "olen": 118,
+  "clen": 120,
+  "n": 10,
+  "imgs": 8
+ },
+ {
+  "code": "youzheng_page2",
+  "sim": 0.9906,
+  "raw_sim": 0.9151,
+  "olen": 105,
+  "clen": 107,
+  "n": 9,
+  "imgs": 8
+ },
+ {
+  "code": "youzheng_page3",
+  "sim": 0.9917,
+  "raw_sim": 0.9421,
+  "olen": 120,
+  "clen": 122,
+  "n": 10,
+  "imgs": 10
+ },
+ {
+  "code": "youzheng_page4",
+  "sim": 0.9919,
+  "raw_sim": 0.935,
+  "olen": 122,
+  "clen": 124,
+  "n": 10,
+  "imgs": 10
+ },
+ {
+  "code": "yuelanliaotan_page1",
+  "sim": 0.9706,
+  "raw_sim": 0.8824,
+  "olen": 33,
+  "clen": 35,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "yunshanfu_page1",
+  "sim": 0.9231,
+  "raw_sim": 0.6923,
+  "olen": 12,
+  "clen": 14,
+  "n": 1,
+  "imgs": 7
+ },
+ {
+  "code": "yunshanfu_page10",
+  "sim": 0.9935,
+  "raw_sim": 0.974,
+  "olen": 153,
+  "clen": 155,
+  "n": 11,
+  "imgs": 10
+ },
+ {
+  "code": "yunshanfu_page11",
+  "sim": 1.0,
+  "raw_sim": 1.0,
+  "olen": 142,
+  "clen": 142,
+  "n": 10,
+  "imgs": 5
+ },
+ {
+  "code": "yunshanfu_page2",
+  "sim": 0.9796,
+  "raw_sim": 0.9184,
+  "olen": 48,
+  "clen": 50,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "yunshanfu_page3",
+  "sim": 0.9903,
+  "raw_sim": 0.9223,
+  "olen": 102,
+  "clen": 104,
+  "n": 8,
+  "imgs": 10
+ },
+ {
+  "code": "yunshanfu_page4",
+  "sim": 0.9947,
+  "raw_sim": 0.9628,
+  "olen": 187,
+  "clen": 189,
+  "n": 15,
+  "imgs": 12
+ },
+ {
+  "code": "yunshanfu_page5",
+  "sim": 0.9867,
+  "raw_sim": 0.9067,
+  "olen": 74,
+  "clen": 76,
+  "n": 6,
+  "imgs": 10
+ },
+ {
+  "code": "yunshanfu_page6",
+  "sim": 0.9941,
+  "raw_sim": 0.9467,
+  "olen": 168,
+  "clen": 170,
+  "n": 10,
+  "imgs": 8
+ },
+ {
+  "code": "yunshanfu_page7",
+  "sim": 0.9912,
+  "raw_sim": 0.9211,
+  "olen": 113,
+  "clen": 115,
+  "n": 8,
+  "imgs": 11
+ },
+ {
+  "code": "yunshanfu_page8",
+  "sim": 0.9909,
+  "raw_sim": 0.9182,
+  "olen": 109,
+  "clen": 111,
+  "n": 11,
+  "imgs": 9
+ },
+ {
+  "code": "yunshanfu_page9",
+  "sim": 0.8333,
+  "raw_sim": 0.3333,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "zhaoshan_page1",
+  "sim": 0.9909,
+  "raw_sim": 0.9273,
+  "olen": 109,
+  "clen": 111,
+  "n": 9,
+  "imgs": 9
+ },
+ {
+  "code": "zhaoshan_page2",
+  "sim": 0.9928,
+  "raw_sim": 0.942,
+  "olen": 137,
+  "clen": 139,
+  "n": 12,
+  "imgs": 11
+ },
+ {
+  "code": "zhifubao_page1",
+  "sim": 0.989,
+  "raw_sim": 0.9121,
+  "olen": 90,
+  "clen": 92,
+  "n": 9,
+  "imgs": 14
+ },
+ {
+  "code": "zhifubao_page10",
+  "sim": 0.9923,
+  "raw_sim": 0.9308,
+  "olen": 129,
+  "clen": 131,
+  "n": 10,
+  "imgs": 12
+ },
+ {
+  "code": "zhifubao_page11",
+  "sim": 0.9915,
+  "raw_sim": 0.9231,
+  "olen": 116,
+  "clen": 118,
+  "n": 9,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page12",
+  "sim": 0.9912,
+  "raw_sim": 0.9825,
+  "olen": 113,
+  "clen": 115,
+  "n": 11,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page13",
+  "sim": 0.9804,
+  "raw_sim": 0.8431,
+  "olen": 50,
+  "clen": 52,
+  "n": 5,
+  "imgs": 9
+ },
+ {
+  "code": "zhifubao_page14",
+  "sim": 0.9935,
+  "raw_sim": 0.9477,
+  "olen": 152,
+  "clen": 154,
+  "n": 12,
+  "imgs": 15
+ },
+ {
+  "code": "zhifubao_page15",
+  "sim": 0.9916,
+  "raw_sim": 0.9244,
+  "olen": 118,
+  "clen": 120,
+  "n": 9,
+  "imgs": 14
+ },
+ {
+  "code": "zhifubao_page16",
+  "sim": 0.9927,
+  "raw_sim": 0.9489,
+  "olen": 136,
+  "clen": 138,
+  "n": 10,
+  "imgs": 7
+ },
+ {
+  "code": "zhifubao_page17",
+  "sim": 0.9897,
+  "raw_sim": 0.9278,
+  "olen": 96,
+  "clen": 98,
+  "n": 9,
+  "imgs": 14
+ },
+ {
+  "code": "zhifubao_page18",
+  "sim": 0.9928,
+  "raw_sim": 0.9493,
+  "olen": 137,
+  "clen": 139,
+  "n": 11,
+  "imgs": 14
+ },
+ {
+  "code": "zhifubao_page19",
+  "sim": 0.9922,
+  "raw_sim": 0.9457,
+  "olen": 128,
+  "clen": 130,
+  "n": 9,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page2",
+  "sim": 0.99,
+  "raw_sim": 0.92,
+  "olen": 99,
+  "clen": 101,
+  "n": 7,
+  "imgs": 6
+ },
+ {
+  "code": "zhifubao_page20",
+  "sim": 0.9946,
+  "raw_sim": 0.9674,
+  "olen": 183,
+  "clen": 185,
+  "n": 14,
+  "imgs": 14
+ },
+ {
+  "code": "zhifubao_page21",
+  "sim": 0.9936,
+  "raw_sim": 0.9554,
+  "olen": 156,
+  "clen": 158,
+  "n": 12,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page22",
+  "sim": 0.9925,
+  "raw_sim": 0.9474,
+  "olen": 132,
+  "clen": 134,
+  "n": 9,
+  "imgs": 14
+ },
+ {
+  "code": "zhifubao_page23",
+  "sim": 0.9934,
+  "raw_sim": 0.9474,
+  "olen": 151,
+  "clen": 153,
+  "n": 10,
+  "imgs": 15
+ },
+ {
+  "code": "zhifubao_page25",
+  "sim": 0.9853,
+  "raw_sim": 0.9265,
+  "olen": 67,
+  "clen": 69,
+  "n": 4,
+  "imgs": 9
+ },
+ {
+  "code": "zhifubao_page26",
+  "sim": 0.9828,
+  "raw_sim": 0.9483,
+  "olen": 57,
+  "clen": 59,
+  "n": 5,
+  "imgs": 11
+ },
+ {
+  "code": "zhifubao_page27",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "zhifubao_page28",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "zhifubao_page29",
+  "sim": 0.8333,
+  "raw_sim": 0.5,
+  "olen": 5,
+  "clen": 7,
+  "n": 0,
+  "imgs": 6
+ },
+ {
+  "code": "zhifubao_page3",
+  "sim": 0.9891,
+  "raw_sim": 0.9348,
+  "olen": 91,
+  "clen": 93,
+  "n": 7,
+  "imgs": 9
+ },
+ {
+  "code": "zhifubao_page30",
+  "sim": 0.9762,
+  "raw_sim": 0.881,
+  "olen": 41,
+  "clen": 43,
+  "n": 2,
+  "imgs": 6
+ },
+ {
+  "code": "zhifubao_page31",
+  "sim": 0.9524,
+  "raw_sim": 0.8571,
+  "olen": 20,
+  "clen": 22,
+  "n": 3,
+  "imgs": 8
+ },
+ {
+  "code": "zhifubao_page32",
+  "sim": 0.9744,
+  "raw_sim": 0.9231,
+  "olen": 38,
+  "clen": 40,
+  "n": 4,
+  "imgs": 8
+ },
+ {
+  "code": "zhifubao_page33",
+  "sim": 0.8889,
+  "raw_sim": 0.6667,
+  "olen": 8,
+  "clen": 10,
+  "n": 1,
+  "imgs": 8
+ },
+ {
+  "code": "zhifubao_page34",
+  "sim": 0.9697,
+  "raw_sim": 0.9091,
+  "olen": 32,
+  "clen": 34,
+  "n": 5,
+  "imgs": 11
+ },
+ {
+  "code": "zhifubao_page35",
+  "sim": 0.9737,
+  "raw_sim": 0.9211,
+  "olen": 37,
+  "clen": 39,
+  "n": 5,
+  "imgs": 9
+ },
+ {
+  "code": "zhifubao_page36",
+  "sim": 0.9655,
+  "raw_sim": 0.8966,
+  "olen": 28,
+  "clen": 30,
+  "n": 3,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page4",
+  "sim": 0.9804,
+  "raw_sim": 0.8824,
+  "olen": 50,
+  "clen": 52,
+  "n": 5,
+  "imgs": 9
+ },
+ {
+  "code": "zhifubao_page5",
+  "sim": 0.9944,
+  "raw_sim": 0.9494,
+  "olen": 177,
+  "clen": 179,
+  "n": 12,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page6",
+  "sim": 0.9938,
+  "raw_sim": 0.9441,
+  "olen": 160,
+  "clen": 162,
+  "n": 9,
+  "imgs": 11
+ },
+ {
+  "code": "zhifubao_page7",
+  "sim": 0.9929,
+  "raw_sim": 0.9362,
+  "olen": 140,
+  "clen": 142,
+  "n": 11,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page8",
+  "sim": 0.9941,
+  "raw_sim": 0.9471,
+  "olen": 169,
+  "clen": 171,
+  "n": 13,
+  "imgs": 13
+ },
+ {
+  "code": "zhifubao_page9",
+  "sim": 0.9918,
+  "raw_sim": 0.9344,
+  "olen": 121,
+  "clen": 123,
+  "n": 10,
+  "imgs": 13
+ },
+ {
+  "code": "zhongguo_page1",
+  "sim": 0.9831,
+  "raw_sim": 0.9322,
+  "olen": 58,
+  "clen": 60,
+  "n": 4,
+  "imgs": 9
+ },
+ {
+  "code": "zhongguo_page2",
+  "sim": 0.9924,
+  "raw_sim": 0.8939,
+  "olen": 131,
+  "clen": 133,
+  "n": 9,
+  "imgs": 7
+ },
+ {
+  "code": "zhongguo_page4",
+  "sim": 0.9953,
+  "raw_sim": 0.9577,
+  "olen": 212,
+  "clen": 214,
+  "n": 13,
+  "imgs": 7
+ },
+ {
+  "code": "zhongguo_page5",
+  "sim": 0.9948,
+  "raw_sim": 0.9534,
+  "olen": 192,
+  "clen": 194,
+  "n": 11,
+  "imgs": 8
+ },
+ {
+  "code": "zhongguo_page6",
+  "sim": 0.9936,
+  "raw_sim": 0.8981,
+  "olen": 156,
+  "clen": 158,
+  "n": 9,
+  "imgs": 7
+ },
+ {
+  "code": "zhongguoBrowser_page1",
+  "sim": 1.0,
+  "raw_sim": 1.0,
+  "olen": 193,
+  "clen": 193,
+  "n": 16,
+  "imgs": 3
+ },
+ {
+  "code": "zhongguoBrowser_page2",
+  "sim": 1.0,
+  "raw_sim": 0.9769,
+  "olen": 216,
+  "clen": 216,
+  "n": 20,
+  "imgs": 3
+ },
+ {
+  "code": "zhongguoBrowser_page3",
+  "sim": 1.0,
+  "raw_sim": 1.0,
+  "olen": 118,
+  "clen": 118,
+  "n": 5,
+  "imgs": 3
+ },
+ {
+  "code": "zhongxin_page1",
+  "sim": 0.9841,
+  "raw_sim": 0.9206,
+  "olen": 31,
+  "clen": 32,
+  "n": 3,
+  "imgs": 7
+ },
+ {
+  "code": "zhongxin_page2",
+  "sim": 0.9965,
+  "raw_sim": 0.9611,
+  "olen": 141,
+  "clen": 142,
+  "n": 11,
+  "imgs": 8
+ }
+]

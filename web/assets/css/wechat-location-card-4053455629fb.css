@@ -1,0 +1,58 @@
+.wechat-location-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.wechat-location-card > :first-child {
+  flex: none;
+}
+
+.wechat-location-media {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.wechat-location-raster,
+.wechat-location-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Give the actual img its painted dimensions. PNG exporters also use its
+   intrinsic ratio, including older renderers without object-fit support. */
+.wechat-location-raster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+@supports (width: 1cqh) {
+  .wechat-location-raster {
+    width: max(100%, calc(100cqh * var(--map-ratio, 1.4)));
+    height: auto;
+  }
+}
+
+.wechat-location-pin {
+  width: 70px;
+  transform: translate(-50%, -100%);
+}
+
+.wechat-location-media > .location-card-mark {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  display: block;
+  width: 150px;
+  height: auto;
+  pointer-events: none;
+}

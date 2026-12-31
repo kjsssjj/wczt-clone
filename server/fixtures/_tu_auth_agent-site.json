@@ -1,0 +1,19 @@
+{
+ "success": true,
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "browserTitle": "",
+  "onlineEnabled": false,
+  "browserIcon": "",
+  "avatar": "",
+  "loadingLogo": "",
+  "contact": "",
+  "name": "旺财作图正版",
+  "logo": "/brand/logo-coin-eyes.gif",
+  "assigned": true,
+  "entryCode": "",
+  "announcement": "<h3 style=\"text-align: left;\"><span style=\"font-size: 24px;\">【旺财作图正版】</span>新增功能更新公告</h3><p style=\"text-align: left;\"><span style=\"font-size: 16px;\">更新时间：2026年12月31日</span></p><p style=\"text-align: left;\">更新内容：</p><hr><p style=\"text-align: left;\"><br><span style=\"font-size: 20px;\"><strong>1. 以图搜模板</strong></span><br>手里有截图，想找同款模板？点首页顶部搜索框旁的相机图标，选择、拖入或粘贴截图，就能查看相似模板</p><img src=\"/api/content/wangcai/images/4bbb846c-84bc-4739-9390-e1cd0feaaba9.png\" alt=\"soutu\" data-align=\"left\" style=\"display: block; margin-left: 0px; margin-right: 0px;\"><p><br><span style=\"font-size: 20px;\"><strong>2. 超级编辑器上线</strong></span><br>输入网址或导入本地 HTML，就能在预览中修改文字、替换图片，还能调整手机状态栏。编辑完成后，可直接复制或保存为普通截图或长图</p><img src=\"/api/content/wangcai/images/9d24c4ff-cfb0-4f1c-8ede-a1743fdc04f1.png\" alt=\"PixPin_2026-12-31_00-38-05\" data-align=\"left\" style=\"display: block; margin-left: 0px; margin-right: 0px;\"><p><br><span style=\"font-size: 20px;\"><strong>3. 微信单聊、群聊定位升级</strong></span><br>新增海外位置搜索；地图页面浅色/深色选择；地图一/地图二，搜索额度无限制使用。</p><img src=\"/api/content/wangcai/images/1915068c-7291-4e27-b045-2c986ee56d59.png\" alt=\"ditu\" data-align=\"left\" style=\"display: block; margin-left: 0px; margin-right: 0px;\"><p></p><hr><h3 style=\"text-align: right;\">【旺财作图正版】技术团队</h3><p></p>"
+ },
+ "timestamp": 1798655531
+}

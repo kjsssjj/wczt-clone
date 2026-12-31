@@ -1,0 +1,1 @@
+import{au as a}from"./main-e5f981af.js";const t=a("dataStores",{state:()=>({dataConfig:[],data:{},mobileConfig:{},imagesIdsUse:""}),actions:{updateMobileConfig(a){this.mobileConfig=a},updateDataConfig(a){this.dataConfig=a},updateDateConfig(a){this.data=a}}});export{t as d};

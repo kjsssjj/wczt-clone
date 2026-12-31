@@ -1,0 +1,508 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/public/home-floating",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "message"
+   ],
+   "code": 200,
+   "data_keys": [
+    "defaultExpanded",
+    "enabled",
+    "items"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "message"
+   ],
+   "code": 200,
+   "data_keys": [
+    "defaultExpanded",
+    "enabled",
+    "items"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/appI18n/i18n",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/appI18n/i18nValue",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/appI18n/version",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "version"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "version"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/appPage/list",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/auth/agent-site",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "announcement",
+    "assigned",
+    "avatar",
+    "browserIcon",
+    "browserTitle",
+    "contact",
+    "entryCode",
+    "loadingLogo",
+    "logo",
+    "name",
+    "onlineEnabled"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "announcement",
+    "assigned",
+    "avatar",
+    "browserIcon",
+    "browserTitle",
+    "contact",
+    "entryCode",
+    "loadingLogo",
+    "logo",
+    "name",
+    "onlineEnabled"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/auth/classMenu",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/auth/session-check",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "NoneType"
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 401,
+   "data_keys": "NoneType"
+  },
+  "clone_status": 401,
+  "same_shape": true,
+  "note": "无/无效 Bearer 返回 401；用前端登录 token 调用返回 200（原始字符串 token）"
+ },
+ {
+  "method": "GET",
+  "path": "/tu/menu/pcMenuVersion",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "menuVersion",
+    "menuVersionText"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "menuVersion",
+    "menuVersionText"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "GET",
+  "path": "/tu/scrolling/indexConfig",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": "list"
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "POST",
+  "path": "/tu/appTuPageApp/checkVersion",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "data",
+    "data2",
+    "data3"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "data",
+    "data2",
+    "data3"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "POST",
+  "path": "/tu/auth/7e1543c072a74a06b7b900994ed26b33",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "data",
+    "data2",
+    "data3"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "data",
+    "data2",
+    "data3"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "POST",
+  "path": "/tu/auth/93cf4ce754194351a675625164908fa0",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "userId",
+    "versionData"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "userId",
+    "versionData"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "POST",
+  "path": "/tu/menu/cache-access",
+  "orig": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "accountId",
+    "cacheKey",
+    "cacheProtectionEnabled",
+    "keyId",
+    "privateKey",
+    "validForMillis"
+   ]
+  },
+  "clone": {
+   "keys": [
+    "code",
+    "data",
+    "msg",
+    "success",
+    "timestamp"
+   ],
+   "code": 200,
+   "data_keys": [
+    "accountId",
+    "cacheKey",
+    "cacheProtectionEnabled",
+    "keyId",
+    "privateKey",
+    "validForMillis"
+   ]
+  },
+  "clone_status": 200,
+  "same_shape": true
+ },
+ {
+  "method": "POST",
+  "path": "/tu/menu/v2/getVersionImagesBin",
+  "orig": {
+   "type": "encrypted-binary→json",
+   "keys": [
+    "createTime",
+    "createUser",
+    "id",
+    "imageVersion",
+    "imagesData",
+    "imagesId",
+    "version"
+   ]
+  },
+  "clone": {
+   "type": "encrypted-binary→json",
+   "keys": [
+    "createTime",
+    "createUser",
+    "id",
+    "imageVersion",
+    "imagesData",
+    "imagesId",
+    "version"
+   ],
+   "code": 200,
+   "bytes": 103984,
+   "plainLen": 172028
+  },
+  "clone_status": 200,
+  "same_shape": true,
+  "note": "解密后结构一致（7 键）；样本 VYTe1DHi version=2de4c42ae33b 与源站一致",
+  "with_body": {
+   "status": 200,
+   "bytes": 407191,
+   "codec": "gzip"
+  }
+ }
+]

@@ -1,0 +1,79 @@
+{
+ "index.html": {
+  "same": false,
+  "src_len": 33536,
+  "clone_len": 33565,
+  "first_diff_off": 45,
+  "common_suffix": 1774,
+  "del_len": 30709,
+  "ins_len": 30738,
+  "del_snippet": "meta name=\"wc-api-failover-v1\" content=\"100\"><script type=\"importmap\">{\"imports\":{\"/assets/js/index.vue_vue_type_script_setup_true_lang-e6a76d8a.js\":\"/assets/js/index.vue_vue_type_script_setup_true_lang-ec96e3ee2b84.js\",\"/assets/js/main-e5f981af.js\":\"/assets/js/main-agency-a9684089e9f0.js\",\"/assets/js/CustomTip144-6ef4fa3d.js\":\"/assets/js/CustomTip144-3098e3fd52d6.js\",\"/assets/js/MobileCom-e7c81d9b.js\":\"/assets/js/MobileCom-f36a200a4b23.js\",\"/assets/js/index-023f2bf4.js\":\"/assets/js/index-d49513",
+  "ins_snippet": "script src=\"/seed.js\"></script><meta name=\"wc-api-failover-v1\" content=\"100\"><script type=\"importmap\">{\"imports\":{\"/assets/js/index.vue_vue_type_script_setup_true_lang-e6a76d8a.js\":\"/assets/js/index.vue_vue_type_script_setup_true_lang-ec96e3ee2b84.js\",\"/assets/js/main-e5f981af.js\":\"/assets/js/main-agency-a9684089e9f0.js\",\"/assets/js/CustomTip144-6ef4fa3d.js\":\"/assets/js/CustomTip144-3098e3fd52d6.js\",\"/assets/js/MobileCom-e7c81d9b.js\":\"/assets/js/MobileCom-f36a200a4b23.js\",\"/assets/js/index-023f2"
+ },
+ "bank-templates.html": {
+  "same": false,
+  "src_len": 5736,
+  "clone_len": 5744,
+  "first_diff_off": 543,
+  "common_suffix": 1497,
+  "del_len": 1698,
+  "ins_len": 1706,
+  "del_snippet": "tnew.com/bank-templates.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"银行作图与海外银行生成器模板 - 银行图片生成 | 旺财作图\"><meta prope",
+  "ins_snippet": ".zb-j.com/bank-templates.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"银行作图与海外银行生成器模板 - 银行图片生成 | 旺财作图\"><meta prop"
+ },
+ "chat-templates.html": {
+  "same": false,
+  "src_len": 5073,
+  "clone_len": 5081,
+  "first_diff_off": 534,
+  "common_suffix": 1269,
+  "del_len": 1680,
+  "ins_len": 1688,
+  "del_snippet": "tnew.com/chat-templates.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"聊天排版、群聊图片与手机界面模板 | 旺财作图\"><meta property=\"og",
+  "ins_snippet": ".zb-j.com/chat-templates.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"聊天排版、群聊图片与手机界面模板 | 旺财作图\"><meta property=\"o"
+ },
+ "templates.html": {
+  "same": false,
+  "src_len": 10056,
+  "clone_len": 10064,
+  "first_diff_off": 544,
+  "common_suffix": 4833,
+  "del_len": 1690,
+  "ins_len": 1698,
+  "del_snippet": "tnew.com/templates.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"模板分类目录 - 图册作图、P图与银行图片模板 | 旺财作图\"><meta property=\"",
+  "ins_snippet": ".zb-j.com/templates.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"模板分类目录 - 图册作图、P图与银行图片模板 | 旺财作图\"><meta property="
+ },
+ "welcome.html": {
+  "same": false,
+  "src_len": 7058,
+  "clone_len": 7066,
+  "first_diff_off": 540,
+  "common_suffix": 2516,
+  "del_len": 1678,
+  "ins_len": 1686,
+  "del_snippet": "tnew.com/welcome.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"旺财作图 - 图册作图、在线P图与图片模板编辑平台\"><meta property=\"og:desc",
+  "ins_snippet": ".zb-j.com/welcome.html\"><link rel=\"icon\" href=\"/brand/favicon.ico\" sizes=\"any\"><link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/brand/icon-96.png\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/brand/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/brand/site.webmanifest\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"旺财作图\"><meta property=\"og:locale\" content=\"zh_CN\"><meta property=\"og:title\" content=\"旺财作图 - 图册作图、在线P图与图片模板编辑平台\"><meta property=\"og:des"
+ },
+ "assets/login-admission/relay-f845c78db673.html": {
+  "same": false,
+  "src_len": 1596,
+  "clone_len": 1573,
+  "first_diff_off": 982,
+  "common_suffix": 559,
+  "del_len": 23,
+  "ins_len": 0,
+  "del_snippet": "https://api.wcztnew.com",
+  "ins_snippet": ""
+ },
+ "assets/login-device/frame-eaea4ca206bc.html": {
+  "same": false,
+  "src_len": 3264,
+  "clone_len": 3250,
+  "first_diff_off": 580,
+  "common_suffix": 1,
+  "del_len": 2533,
+  "ins_len": 2519,
+  "del_snippet": "\r\nconst p=new URLSearchParams(location.hash.slice(1)),key=p.get('key'),nonce=p.get('nonce'),status=document.getElementById('status'),target='https://wcztnew.com';\r\nif(location.origin!==target||parent===window||!/^[A-Za-z0-9_-]{87}$/.test(key||'')||!/^[a-f0-9-]{36}$/.test(nonce||'')){status.textContent='请从登录页面打开'}else{\r\nconst digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wc-device-candidate-v1:human-key:'+key)),cData=btoa(String.fromCharCode(...new Uint8Array(digest))).rep",
+  "ins_snippet": "\nconst p=new URLSearchParams(location.hash.slice(1)),key=p.get('key'),nonce=p.get('nonce'),status=document.getElementById('status'),target='https://wcz.zb-j.com';\nif(location.origin!==target||parent===window||!/^[A-Za-z0-9_-]{87}$/.test(key||'')||!/^[a-f0-9-]{36}$/.test(nonce||'')){status.textContent='请从登录页面打开'}else{\nconst digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wc-device-candidate-v1:human-key:'+key)),cData=btoa(String.fromCharCode(...new Uint8Array(digest))).repla"
+ }
+}

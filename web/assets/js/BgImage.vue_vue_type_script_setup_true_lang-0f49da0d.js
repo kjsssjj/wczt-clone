@@ -1,0 +1,1 @@
+import{g as s,f as a,c as l,q as e,k as m,F as i}from"./main-e5f981af.js";const t=["src"],o=s({__name:"BgImage",props:{modelValue:{},list:{}},setup:s=>(s,o)=>(a(!0),l(i,null,e(s.list,e=>(a(),l("div",null,[s.modelValue===e.value?(a(),l("img",{key:0,src:e.image,style:{width:"100%"}},null,8,t)):m("",!0)]))),256))});export{o as _};

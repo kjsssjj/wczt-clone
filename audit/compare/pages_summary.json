@@ -1,0 +1,19 @@
+{
+ "total": 212,
+ "render_ok": 212,
+ "pages_with_console_error": 0,
+ "orig_screenshot_invalid_login_page": 0,
+ "pixel_valid": 212,
+ "pixel_buckets": {
+  "<=5%": 29,
+  "5-10%": 183
+ },
+ "pixel_median_gt16": 5.65,
+ "pixel_worst": [
+  "gongshang_page5",
+  9.7
+ ],
+ "text_pages": 212,
+ "text_sim_min": 0.8333,
+ "text_sim_ge_0.95": 166
+}

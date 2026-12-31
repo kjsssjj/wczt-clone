@@ -1,0 +1,14 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const cdp = await p.context().newCDPSession(p);
+await cdp.send('Network.enable');
+cdp.on('Network.requestWillBeSent', e=>{ if(e.request.url.includes('api.wcztnew')) console.log('HIT', e.request.url, JSON.stringify(e.initiator).slice(0,1200)); });
+await p.goto('https://wcz.zb-j.com/#/login', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(4000);
+await p.fill('input[placeholder="请输入账号"]', 'admin').catch(e=>console.log('fill1',e.message));
+await p.fill('input[placeholder="请输入密码"]', '12345678').catch(e=>console.log('fill2',e.message));
+const boxes = await p.$$('input[type=checkbox]'); for (const c of boxes) await c.check({force:true}).catch(()=>{});
+await p.click('button:has-text("登 录")').catch(()=>{});
+await p.waitForTimeout(5000);
+await b.close();

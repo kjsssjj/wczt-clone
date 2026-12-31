@@ -1,0 +1,29 @@
+{
+ "orig_count": 15,
+ "clone_seen_count": 18,
+ "both": [
+  "/api/public/home-floating",
+  "/tu/appI18n/i18n",
+  "/tu/appI18n/i18nValue",
+  "/tu/appI18n/version",
+  "/tu/appPage/list",
+  "/tu/appTuPageApp/checkVersion",
+  "/tu/auth/7e1543c072a74a06b7b900994ed26b33",
+  "/tu/auth/93cf4ce754194351a675625164908fa0",
+  "/tu/auth/agent-site",
+  "/tu/auth/classMenu",
+  "/tu/auth/session-check",
+  "/tu/menu/cache-access",
+  "/tu/menu/pcMenuVersion",
+  "/tu/scrolling/indexConfig"
+ ],
+ "orig_only": [
+  "/tu/menu/v2/getVersionImagesBin"
+ ],
+ "clone_only": [
+  "/api/public/login-recharge/context",
+  "/tu/auth/94108ea821b84bfc92566be989736d2b",
+  "/tu/auth/login",
+  "/tu/menu/all"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "hasToken": true,
+ "sessionCheck": {
+  "err": "SyntaxError: Unexpected token 'e', \"eyJhbGciOi\"... is not valid JSON"
+ },
+ "cacheAccess": {
+  "status": 200,
+  "body": "{\"success\":true,\"code\":200,\"msg\":\"操作成功\",\"data\":{},\"timestamp\":1798641741386}"
+ },
+ "checkVersion": {
+  "status": 200,
+  "body": "{\"success\":true,\"code\":200,\"msg\":\"操作成功\",\"data\":{},\"timestamp\":1798641741426}"
+ },
+ "menuAll": {
+  "status": 200,
+  "body": "{\"success\":true,\"code\":200,\"msg\":\"操作成功\",\"data\":[],\"timestamp\":1798641741470}"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "summary": {
+  "js": {
+   "SAME": 606,
+   "DIFF": 6
+  },
+  "css": {
+   "SAME": 109
+  },
+  "images": {
+   "SAME": 120
+  },
+  "woff2": {
+   "SAME": 320
+  }
+ },
+ "diff": [
+  [
+   "assets/js/main-agency-86b106b4a549.js",
+   "DIFF",
+   2182321,
+   2182692
+  ],
+  [
+   "assets/js/login-risk-353294eef191.js",
+   "DIFF",
+   12676,
+   12760
+  ],
+  [
+   "assets/js/main-agency-dadb84315a8f.js",
+   "DIFF",
+   2099776,
+   2100147
+  ],
+  [
+   "assets/js/main-agency-584a6fe7823a.js",
+   "DIFF",
+   2101016,
+   2101387
+  ],
+  [
+   "assets/js/login-risk-e97cdf037117.js",
+   "DIFF",
+   14544,
+   14628
+  ],
+  [
+   "assets/js/main-e5f981af.js",
+   "DIFF",
+   2075307,
+   2075536
+  ]
+ ],
+ "total": 1161
+}

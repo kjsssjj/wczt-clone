@@ -1,0 +1,21 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 1600, height: 950 } });
+const p = await ctx.newPage();
+ctx.on('page', pg=>console.log('NEWPAGE', pg.url()));
+p.on('dialog', d=>{console.log('DIALOG', d.message()); d.dismiss();});
+await p.goto('https://wcz.zb-j.com/#/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.waitForTimeout(4000);
+await p.fill('input[placeholder="请输入账号"]', 'admin');
+await p.fill('input[placeholder="请输入密码"]', '12345678');
+for (const c of await p.$$('input[type=checkbox]')) await c.check({force:true}).catch(()=>{});
+await p.click('button:has-text("登 录")');
+await p.waitForTimeout(7000);
+await p.waitForTimeout(4000); const els = await p.$$('text=卡密充值');
+console.log('count', els.length, await p.evaluate(()=>{const r=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.textContent.includes('卡密')) r.push(n.parentElement.tagName+'.'+(n.parentElement.className||'').toString().slice(0,50)+'|'+n.textContent.trim().slice(0,20));}return r.slice(0,5);}));
+for (const e of els) console.log('vis', await e.isVisible(), (await e.innerText()).slice(0,20), await e.evaluate(n=>n.tagName+'.'+(n.className||'').toString().slice(0,60)));
+for (const e of els) { if (await e.isVisible()) { await e.click(); break; } }
+await p.waitForTimeout(3000);
+console.log('URL', p.url(), 'pages', ctx.pages().length);
+console.log('TEXT', (await p.innerText('body')).slice(0,250).replace(/\n+/g,' | '));
+await b.close();

@@ -1,0 +1,16 @@
+import { chromium } from '/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const net=[]; p.on('request', r=>{ const u=r.url(); if(u.includes('/tu/')||u.includes('/api/')) net.push(r.method()+' '+u.replace('https://wcz.zb-j.com','').slice(0,80)); });
+await p.goto('https://wcz.zb-j.com/#/login', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(4000);
+console.log('inputs-before', await p.$$eval('input', els=>els.map(e=>e.type+':'+e.placeholder)));
+await p.fill('input[placeholder="请输入账号"]', 'admin');
+await p.waitForTimeout(1000);
+console.log('inputs-after1s', await p.$$eval('input', els=>els.map(e=>e.type+':'+e.placeholder)));
+await p.waitForTimeout(5000);
+console.log('inputs-after6s', await p.$$eval('input', els=>els.map(e=>e.type+':'+e.placeholder)));
+console.log('TEXT', (await p.innerText('body')).slice(0,400).replace(/\n+/g,' | '));
+console.log('NET', net.slice(0,20).join('\n'));
+await p.screenshot({ path: '/opt/wczt-clone/audit/e2e_p2.png' });
+await b.close();
