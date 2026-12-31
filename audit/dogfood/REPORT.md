@@ -52,5 +52,6 @@
 
 ## 仍未定性 / 待定
 - ~~超级编辑器 501 待定~~ → 已补齐：克隆版自写最小子应用 `web/wangcai-super-editor/assets/index.html`，真浏览器实测可打开弹层、拖入图片、加文字并导出 400×600 PNG、点「关闭」回传关闭消息（2026-12-31）。
-- ~~以图搜模板 501~~ → 已补齐：`tools/build_visual_index.py` 建 5484 条 16×24 RGB 特征索引，`POST /tu/menu/visual-search` 近邻检索；实测上传「支付宝2回单」底图 Top1 精确命中，点击结果跳转 `#/images/pages/baseTool?imagesId=aBVwdSze`。
+- ~~以图搜模板 501~~ → 已补齐：`tools/build_visual_index.py` 建 6479 条 16×24 RGB 特征索引，`POST /tu/menu/visual-search` 近邻检索；实测上传「支付宝2回单」底图 Top1 精确命中，点击结果跳转 `#/images/pages/baseTool?imagesId=aBVwdSze`。
+- ~~995 条模板无底图~~ → 真因是 `bgImage` 为 `/__local-tuce/assets/images/<hash>.png` 引用而非内联 base64；新增 `tools/fetch_local_tuce.py` 匿名拉回 992 个文件（258MB）到 `web/__local-tuce/`，克隆站 `/__local-tuce/...` 返回 200，真浏览器打开「交通回单」底图渲染 2564×5120，以图搜原图 Top1 命中（score 0）。
 - 「共 6734 个模板」与早前「6736 叶子」口径差异（菜单叶子含 2 条非模板项）。

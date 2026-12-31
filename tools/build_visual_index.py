@@ -75,7 +75,15 @@ def main():
             if not b64:
                 noimg += 1
                 continue
-            img = Image.open(io.BytesIO(base64.b64decode(b64)))
+            if re.match(r'^/[A-Za-z0-9_./-]+\.(png|jpe?g|webp|gif)$', b64):
+                # 引用型底图（/__local-tuce/assets/images/<hash>.png），读本地镜像文件
+                fp = os.path.join(ROOT, 'web', b64.lstrip('/'))
+                if not os.path.exists(fp):
+                    noimg += 1
+                    continue
+                img = Image.open(fp)
+            else:
+                img = Image.open(io.BytesIO(base64.b64decode(b64)))
             v, aspect = feature(img)
             tw = img.convert('RGB')
             tw.thumbnail((160, 320), Image.LANCZOS)

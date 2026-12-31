@@ -1,6 +1,8 @@
 # 大体积素材与抓包数据不入库
 /data/
 /net/
+# 模板引用型底图镜像（约 260MB，用 tools/fetch_local_tuce.py 重新拉取）
+/web/__local-tuce/
 
 # 依赖与缓存
 node_modules/
