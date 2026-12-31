@@ -51,5 +51,6 @@
 - **模板迁移/导入（完整闭环）**：编辑器改字段（金额 888.88、业务摘要 测试摘要A，画布实时同步）→ 首页「模板迁移/导入」→「一键全部导出」→ 745 字节 `.wcdata`（NDJSON：首行 `format=wangcai-template-user-data, version=1, priority=[_images_pages_gongshang_page2]` + `kind=fields` 记录）→ 抽到 `/tmp/dl_test/import_test.wcdata` → 点「导入数据」走隐藏 `input[type=file][accept=.wcdata]` 设文件 → 弹窗「文件检查通过，请确认导入 1 个图 1 套填写数据 0 个自定义模板」+ 合并/覆盖说明 → 点「确认导入全部数据」→ 页面自动刷新（遮罩「正在准备工作台」）→ 重开该子模板，金额 888.88、业务摘要 测试摘要A 均已恢复。导出→导入→刷新后数据还原整链路通过。
 
 ## 仍未定性 / 待定
-- 超级编辑器保持 501 降级还是自写最小前后端（待定，属功能缺口不是缺陷）。
+- ~~超级编辑器 501 待定~~ → 已补齐：克隆版自写最小子应用 `web/wangcai-super-editor/assets/index.html`，真浏览器实测可打开弹层、拖入图片、加文字并导出 400×600 PNG、点「关闭」回传关闭消息（2026-12-31）。
+- ~~以图搜模板 501~~ → 已补齐：`tools/build_visual_index.py` 建 5484 条 16×24 RGB 特征索引，`POST /tu/menu/visual-search` 近邻检索；实测上传「支付宝2回单」底图 Top1 精确命中，点击结果跳转 `#/images/pages/baseTool?imagesId=aBVwdSze`。
 - 「共 6734 个模板」与早前「6736 叶子」口径差异（菜单叶子含 2 条非模板项）。

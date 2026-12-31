@@ -94,6 +94,42 @@ function renderMobileBar(m) {
     `</svg>`;
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1206 }, font: { loadSystemFonts: false, fontFiles: [MB_FONT], defaultFontFamily: 'DejaVu Sans' } }).render().asPng();
 }
+// ---- 以图搜模板：本地 16×24 RGB 特征近邻检索（索引 = tools/build_visual_index.py 产出）----
+const VIS_INDEX_FILE = path.join(DATA, 'visual_index.json');
+let _visIndex = null, _visMtime = 0;
+function visualSearch(body) {
+  if (!fs.existsSync(VIS_INDEX_FILE)) return null;
+  const st = fs.statSync(VIS_INDEX_FILE);
+  if (!_visIndex || st.mtimeMs !== _visMtime) {
+    const raw = loadJson(VIS_INDEX_FILE, []);
+    _visIndex = raw.map(r => ({ ...r, vb: Buffer.from(r.v, 'base64') })).filter(r => r.vb.length === 1152);
+    _visMtime = st.mtimeMs;
+  }
+  const vec = Buffer.from(String((body && body.vector) || ''), 'base64');
+  if (vec.length !== 1152) return [];
+  const aspect = Number(body && body.aspect) > 0 ? Number(body.aspect) : 1;
+  const top = [];
+  for (const r of _visIndex) {
+    let sum = 0;
+    const vb = r.vb;
+    for (let i = 0; i < 1152; i += 3) {
+      const d0 = vb[i] - vec[i], d1 = vb[i + 1] - vec[i + 1], d2 = vb[i + 2] - vec[i + 2];
+      sum += d0 * d0 + d1 * d1 + d2 * d2;
+    }
+    let score = Math.sqrt(sum / 1152);                       // RMSE(0-255)
+    const ra = r.aspect || 1;
+    score += 25 * Math.abs(Math.log(aspect / ra));           // 长宽比偏离惩罚
+    if (top.length < 24 || score < top[top.length - 1].score) {
+      top.push({ r, score });
+      top.sort((a, b) => a.score - b.score);
+      if (top.length > 24) top.pop();
+    }
+  }
+  return top.filter(t => t.score < 60).slice(0, 18).map(t => ({
+    menuKey: t.r.menuKey, menuId: t.r.menuId, id: t.r.id, target: t.r.target, version: t.r.version,
+    preview: '/tu/menu/visual-thumb/' + t.r.id + '.jpg', score: Math.round(t.score * 10) / 10,
+  }));
+}
 const ADMIN_PWD = process.env.WCZT_ADMIN_PWD || '12345678';
 const MENU_SYNC_FILE = path.join(DATA, 'menuSync.json');
 const leases = new Map(); // keyId → {loginId, privateKey, publicKey, cacheKey, expiresAt}
@@ -162,19 +198,41 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, ok({ memberExpiry: '2099-12-31 23:59:59' }, { msg: '充值成功' }));
   }
 
-  // 超级编辑器：源站是登录后才可访问的独立子应用（/wangcai-super-editor/assets/index.html），
-  // 克隆版没有该子应用静态资源；返回可读 JSON 而不是 SPA 回退的 HTML（否则前端 JSON.parse 报 Unexpected token '<'）
+  // 超级编辑器：克隆版自写最小子应用（web/wangcai-super-editor/assets/index.html）
   if (p === '/wangcai-super-editor/session') {
     await readBody(req);
-    return send(res, 200, JSON.stringify({ success: false, code: 501, msg: '超级编辑器需要源站在线子应用，克隆版未内置（仅支持首页/搜索/编辑器/模板）', message: '超级编辑器需要源站在线子应用，克隆版未内置（仅支持首页/搜索/编辑器/模板）', data: null }));
+    const tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const sess = verifyToken(tok);
+    if (!sess) return send(res, 401, fail(401, '请先登录'));
+    return send(res, 200, ok({ accountId: sess.loginId || '9063620360607846501', sessionId: crypto.randomBytes(8).toString('hex'), url: '/wangcai-super-editor/assets/index.html', expiresIn: 7200 }));
+  }
+  if (p.startsWith('/wangcai-super-editor/')) {
+    if (!/^\/wangcai-super-editor\/[A-Za-z0-9._\/-]+$/.test(p) || p.includes('..')) return send(res, 400, fail(400, '非法路径'));
+    const f = path.join(__dirname, '..', 'web', p.replace(/^\/+/, ''));
+    if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return send(res, 404, fail(404, '未找到资源'));
+    const ext = path.extname(f).toLowerCase();
+    const type = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' }[ext] || 'application/octet-stream';
+    res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache' });
+    return res.end(fs.readFileSync(f));
   }
 
-  // 以图搜模板：源站是服务端图像检索（POST /tu/menu/visual-search，需源站图像库），克隆版无该库；
-  // 返回 200 且 data 带 msg 而不是 null，否则前端只会显示笼统的「搜索结果无效」
+  // 以图搜模板：克隆版自写本地图像检索（16×24 RGB 特征，索引由 tools/build_visual_index.py 生成）
   if (p === '/tu/menu/visual-search') {
-    await readBody(req);
-    const m = '以图搜模板需源站图像检索服务，克隆版未接入';
-    return send(res, 200, JSON.stringify({ success: false, code: 501, msg: m, message: m, data: { msg: m } }));
+    const body = await readBody(req);
+    const hits = await visualSearch(body);
+    if (hits === null) {
+      const msg = '以图搜模板索引尚未生成（请运行 tools/build_visual_index.py）';
+      return send(res, 200, JSON.stringify({ success: false, code: 503, msg, message: msg, data: { msg } }));
+    }
+    return send(res, 200, ok(hits));
+  }
+  if (p.startsWith('/tu/menu/visual-thumb/')) {
+    const id = p.slice('/tu/menu/visual-thumb/'.length).replace(/\.jpg$/, '');
+    if (!/^[A-Za-z0-9]{1,32}$/.test(id)) return send(res, 400, fail(400, '非法 id'));
+    const f = path.join(DATA, 'visual_thumbs', id + '.jpg');
+    if (!fs.existsSync(f)) return send(res, 404, fail(404, '无缩略图'));
+    res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' });
+    return res.end(fs.readFileSync(f));
   }
 
   // ---- 菜单 / 配置 ----

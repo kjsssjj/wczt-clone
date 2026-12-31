@@ -51,6 +51,7 @@ bash tools/run_audit.sh --skip-render  # 跳过 212 页渲染
 - **云端手机状态栏**：`/tu/menu/mobile-bar/render` 用 SVG 重绘 + `@resvg/resvg-js` 出 1206×171 PNG，
   按请求体缓存 64 条，异常回退 1×1 占位。
 - **启动遮罩**：`web/assets/js/wc-boot-fix.js` 独立补丁，不改源站 bundle。
-- **不伪造**：源站不存在的子应用（超级编辑器 / 以图搜模板）返回 501 JSON 友好降级，不做假数据。
+- **超级编辑器**：克隆版自写最小子应用 `web/wangcai-super-editor/assets/index.html`（打开图片 / 添加可拖动文字 / 改字号颜色字体 / 导出 PNG / 关闭回传），`POST /wangcai-super-editor/session` 校验登录后返回会话；无需源站子应用。
+- **以图搜模板**：真实本地图像检索——`tools/build_visual_index.py` 从 `data/menu.json` + `data/tpl/*.json` 提取 5484 个模板底图，算与前端一致的 16×24 RGB 特征并落盘 `data/visual_index.json` + 缩略图；`POST /tu/menu/visual-search` 做近邻检索，`GET /tu/menu/visual-thumb/<id>.jpg` 出预览。实测上传模板原图 Top1 精确命中并可直接点开。
 - **保存图片**：无头 Chromium 下 `img.decode()` 不 resolve 属环境级问题，真实有头浏览器正常
   （见 `tools/headful_save.mjs`）。
