@@ -1,0 +1,125 @@
+/* Phone and overlay controls mirror the Mac toolbar at the same viewport scale. */
+.phone-panel .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; flex: none; min-height: 66px; border-bottom: 1px solid #2e343e; background: linear-gradient(160deg,#20252e,#1c2028) }
+.phone-panel .panel-heading small, .phone-panel .section h2 small { color: #8991a1; letter-spacing: 1.25px; font-size: 13px; font-weight: 700 }
+.phone-panel .panel-heading h1 { margin-top: 2px; color: #f4f5f7; font-size: 18px; font-weight: 720 }
+.phone-panel .synced { color: #89dbbe; border: 1px solid #345e52; background: #20312d; border-radius: 100px; padding: 3px 10px; font-size: 12px }
+.phone-panel .phone-scroll { overflow-y: auto; min-height: 0; flex: 1; scrollbar-color: #555b64 #22252d }
+.phone-panel .section { padding: 17px 16px; border-bottom: 1px solid #303641; color: #b5bdcb; display: grid; gap: 13px }
+.phone-panel .section.general { background: #212531 }
+.phone-panel .section strong { font-size: 15px; font-weight: 660; color: #f0f2f7 }
+.phone-panel .section h2 { font-size: 16px; color: #f1f3f6; font-weight: 680 }
+.phone-panel .section h2 { display: flex; align-items: center; justify-content: space-between }
+.phone-panel .section h3 { font-size: 14px; color: #e5eaf3 }
+.phone-panel .section h2 small { font-size: 12px }
+.phone-panel .description { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.phone-panel .description small { display: block; color: #929ba9; margin-top: 4px; font-size: 13px }
+.phone-panel .vertical { display: grid; gap: 6px; font-size: 13px }
+.phone-panel select, .phone-panel input[type="time"], .phone-panel input[type="text"]:not(#address), .phone-panel textarea {
+  color: #e4e8f1; border: 1px solid #3d4350; border-radius: 5px; background: #101318; padding: 6px 8px; min-width: 0;
+}
+.phone-panel textarea { resize: vertical }
+.phone-panel input[type="time"]:disabled { opacity: .4 }
+.phone-panel .toggle { -webkit-appearance: none; appearance: none; flex: none; margin: 0; width: 32px; height: 18px; padding: 2.5px; border-radius: 11px; background: #484f5b; vertical-align: middle; cursor: pointer }
+.phone-panel .toggle:checked { background: #507ff7 }
+.phone-panel .toggle::after { display: block; width: 13px; height: 13px; border-radius: 50%; content: ''; background: #ebedf2 }
+.phone-panel .toggle:checked::after { transform: translateX(14px) }
+.phone-panel .appearance { background: #11151b; border: 1px solid #303641; border-radius: 10px; padding: 12px; display: grid; gap: 9px }
+.phone-panel .appearance-heading { display:flex; justify-content:space-between; align-items:center }
+.phone-panel .appearance-heading button { color:#a5b9db; font-size:12px; padding:2px 5px }
+.phone-panel .field { align-items: center; display: grid; grid-template-columns: 4.15em 1fr; gap: 6px; min-width: 0; font-size: 13px }
+.phone-panel .field.wide { display: flex; justify-content: space-between }
+.phone-panel .field [data-choices] { display: flex; gap: 3px; min-width: 0 }
+.phone-panel .field button, .phone-panel .bottom-options button {
+  flex: 1; min-width: 0; height: 33px; padding: 0 2px; border-radius: 6px; border: 1px solid #383e4c; background: #1a1e26; color: #bdc5d2; font-weight: 600; white-space: nowrap;
+}
+.phone-panel .field button[aria-pressed="true"] { background: var(--blue); border-color: #507ff7; color: white }
+.phone-panel #solid-row { display:grid; gap:8px }
+.phone-panel #solid-row[hidden] { display:none }
+.phone-panel .solid-picker { display:flex; gap:8px; align-items:center }
+.phone-panel .solid-picker input[type="color"] { width:42px; height:30px; padding:0 }
+.phone-panel .solid-picker input[type="text"] { flex:1 }
+.phone-panel .inline-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.phone-panel .section label input { vertical-align: middle }
+.phone-panel .section input[type="radio"], .phone-panel .section input[type="range"] { accent-color: #7394eb }
+.phone-panel .battery-control { display: flex; align-items: center; gap: 12px }
+.phone-panel .battery-control input { flex: 1; min-width: 0 }
+.phone-panel .battery-control output { min-width: 3em; color: #bacbf9; text-align: right; font-family: ui-monospace, monospace }
+.phone-panel .hint { color: #9ea7b5; line-height: 1.45 }
+.phone-panel .bottom-options { display: grid; gap: 7px; grid-template-columns: 1fr 1fr }
+.phone-panel .bottom-options button { height: 56px; white-space: normal; font-weight: 500; padding: 6px }
+.phone-panel .bottom-options button::before { display: block; content: ''; width: 91%; height: 4px; margin: 0 auto 8px; background: #0e1116; border-radius: 4px }
+.phone-panel .bottom-options button[data-value="white"]::before { background: #eee }
+.phone-panel .bottom-options button[data-value="none"]::before { background: transparent }
+.phone-panel .bottom-options button[data-value="browser"]::before { background: linear-gradient(90deg,#547de6,#39c59a) }
+.phone-panel .bottom-options button[aria-pressed="true"] { border-color: #5780ed; background: #232b3e; color: #d9e5ff }
+.phone-panel .asset-row { display: flex; align-items: stretch; gap: 7px }
+.phone-panel .asset-row img { width: 35px; height: 35px; border-radius: 6px; object-fit: cover }
+.phone-panel .asset-row button[data-asset] { flex: 1 }
+.phone-panel .asset-row button:disabled { opacity: .45 }
+.phone-panel #model-controls { display: grid; gap: 10px }
+.phone-panel .model-field { display: grid; grid-template-columns: minmax(48px,23%) minmax(0,1fr); gap: 5px; align-items: center; font-size: 13px }
+.phone-panel .model-options { display: flex; flex-wrap: wrap; gap: 2px }
+.phone-panel .model-options button { flex: 1 0 auto; min-width: 28px; padding: 5px; border-radius: 3px; border: 1px solid #3a414d; background: #11151b; color: #bdc4d0; font-size: 12px }
+.phone-panel .model-options button[aria-pressed="true"] { background: #345da5; color: white; border-color: #486daa }
+.phone-panel .app-icons { display: grid; grid-template-columns: repeat(auto-fill,minmax(35px,1fr)); gap: 5px }
+.phone-panel .app-icons button { height: 38px; display: grid; place-items: center; background: #151921; border: 1px solid #353b47; border-radius: 5px; padding: 5px }
+.phone-panel .app-icons img { display: block; width: 25px; height: 25px; object-fit: contain }
+.phone-panel .app-icons button[aria-pressed="true"] { border-color:#7695ec; background:#354870 }
+#overlays .section { padding: 18px 16px; gap: 13px }
+#overlays #island-options, #overlays #browser-options { display: grid; gap: 13px }
+#overlays .vertical { gap: 7px }
+#overlays input[type="text"], #overlays textarea { width: 100%; padding: 8px 10px }
+#overlays input[type="text"] { min-height: 38px }
+#overlays textarea { min-height: 58px }
+.phone-panel #system-choices button[data-value$="-white"]::before { background: #e6e8ee }
+.phone-panel #system-choices button { border-radius: 8px; background-color: #11151b }
+.phone-panel #system-choices button[aria-pressed="true"] { background-color: #242c40 }
+.phone-panel .browser-subheading { display: flex; justify-content: space-between; gap: 6px; align-items: center }
+.phone-panel .browser-subheading span { color: #939cac; font-size: 12px }
+.phone-panel .browser-presets { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px }
+.phone-panel .browser-presets button { min-height: 36px; padding: 5px; color: #bbc2ce; font-size: 13px; font-weight: 600; background: #161a22; border: 1px solid #3c4350; border-radius: 6px }
+.phone-panel .browser-presets button[aria-pressed="true"] { background: #27344f; border-color: #5e80d8; color: #e6efff }
+.phone-panel #browser-modes { width: fit-content }
+.phone-panel { --blue:#3469e8; color-scheme:dark }
+.phone-panel [hidden], #overlays [hidden] { display:none !important }
+.phone-panel :is(h1,h2,h3,p) { margin:0 }
+.phone-panel .description, .phone-panel .inline-group label { line-height:1.3 }
+.phone-panel .battery-control, .phone-panel .inline-group label { display:flex; align-items:center }
+.phone-panel .inline-group label { gap:4px }
+.phone-panel input[type="radio"] { flex:none; width:auto; min-width:0; min-height:0; padding:0; margin:0 }
+.phone-panel .toggle { width:32px; min-width:32px; height:18px; min-height:0; border:none }
+.phone-panel #reset-appearance { background:none; border:0; min-height:0 }
+.phone-panel .asset-row .outlined { color:#bdc5d2; background:#181c23; border:1px solid #383e4a; border-radius:7px; min-height:32px }
+#device #notice { height:68px; padding:12px 12px 10px 60px; line-height:20px }
+#device #notice strong, #device #notice span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#device #notice .bubble-icon::before, #device #notice .bubble-icon::after {
+  content:''; position:absolute; background:#fff; left:6px; top:9px; width:16px; height:13px;
+  border-radius:50% 50% 50% 20%;
+}
+#device #notice .bubble-icon::after { left:17px; top:16px; width:14px; height:12px }
+#device #notice .bubble-icon[data-kind="messages"]::before { left:8px; top:10px; width:22px; height:18px }
+#device #notice .bubble-icon[data-kind="messages"]::after { display:none }
+#device #islandPreview { display:grid; grid-template-columns:35px minmax(0,1fr) 30px; grid-template-rows:1fr 1fr; gap:0 6px; padding:6px 11px; align-items:center }
+#device #islandPreview[data-compact="true"] { grid-template-columns:20px minmax(0,1fr) 30px; padding-block:3px }
+#device #islandPreview img, #device #islandPreview::before { grid-column:1; grid-row:1 / 3; justify-self:center }
+#device #islandPreview img { width:35px; height:35px; border-radius:7px }
+#device #islandPreview[data-compact="true"] img { width:20px; height:20px; border-radius:5px }
+#device #islandPreview::before { content:attr(data-mark); font-size:20px; font-weight:650; color:var(--island-accent) }
+#device #islandPreview strong, #device #islandPreview small { grid-column:2; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; line-height:1.15 }
+#device #islandPreview strong { align-self:end; font-size:15px }
+#device #islandPreview small { align-self:start; padding-top:2px; font-size:11px; color:var(--island-accent) }
+#device #islandPreview[data-compact="true"] strong { font-size:12px; color:var(--island-accent) }
+#device #islandPreview[data-compact="true"] small { font-size:9px; padding-top:0; color:#bdbdc2 }
+#device #islandPreview::after { content:''; grid-area:1 / 3 / 3 / 4; justify-self:center; width:25px; height:16px;
+  --bar:linear-gradient(var(--island-accent),var(--island-accent));
+  background:var(--bar) 0 center / 2px 4px, var(--bar) 4px center / 2px 9px, var(--bar) 8px center / 2px 14px,
+    var(--bar) 12px center / 2px 7px, var(--bar) 16px center / 2px 16px, var(--bar) 20px center / 2px 10px, var(--bar) 24px center / 1px 4px;
+  background-repeat:no-repeat }
+
+#device #islandPreview[data-mode="idle"]::after { display:none }
+#device #islandPreview[data-empty="true"]::after, #device #islandPreview[data-mode="record"]::after { display:block; width:7px; height:7px; border-radius:50%; background:var(--island-accent) }
+#device #islandPreview[data-empty="true"]::after { background:#101724 }
+#device #islandPreview[data-mode="call-record"]::after { --island-accent:#ff3b30 }
+#device #islandPreview[data-mode="activity"]::after { height:4px; clip-path:none; border-radius:3px; background:linear-gradient(to right,#ff9500 60%,#48484a 60%) }
+#device #islandPreview[data-mode="route"]::after, #device #islandPreview[data-mode="muted"]::after { content:'➚'; width:auto; height:auto; clip-path:none; color:var(--island-accent); background:transparent }
+#device #islandPreview[data-mode="muted"]::after { content:'×' }

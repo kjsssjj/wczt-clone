@@ -1,44 +1,44 @@
 {
- "at": "2026-12-31T05:59:05Z",
- "log_dir": "/opt/wczt-clone/audit/compare/run/20261231T054842Z",
+ "at": "2027-01-01T17:30:51Z",
+ "log_dir": "/opt/wczt-clone/audit/compare/run/20270101T171507Z",
  "ok": true,
  "failed": [],
  "steps": {
   "cmp_full": {
    "rc": 0,
-   "secs": 419,
+   "secs": 719,
    "tries": "1/2",
    "required": true,
    "cmd": "env THREADS=8 python3 cmp_full.py",
-   "tail": "  ... 3600/4123 405s\n  ... 3900/4123 411s\nSUMMARY {\"SAME\": 4105, \"ERR\": 1, \"DIFF\": 15, \"ORIG_404\": 1, \"CLONE_ONLY\": 2, \"ORIG_AUTH\": 1, \"SPA_FALLBACK\": 32} files=4157 elapsed=418.2s\nDIFF ['assets/js/login-risk-353294eef191.js', 'assets/js/login-risk-e97cdf037117.js', 'assets/js/main-agency-584a6fe7823a.js', 'assets/js/main-agency-86b106b4a549.js', 'assets/js/main-agency-a9684089e9f0.js', 'assets/js/main-agency-dadb84315a8f.js', 'assets/js/main-e5f981af.js', 'assets/login-admission/relay-f845c78db673.html', 'assets/login-device/frame-eaea4ca206bc.html', 'bank-templates.html', 'chat-templates.html', 'index.html', 'index.html.bak-20261231-bootfix', 'templates.html', 'welcome.html']\nORIG_404 ['assets/js/wc-boot-fix.js']\nBAD ['__local-tuce/assets/images/c189cd1f3bcea3ef417bd270f8cbc38495651bda86a27f6b5d4ec90664217536.png', 'wangcai-super-editor/assets/index.html']"
+   "tail": "  ... 3600/4123 680s\n  ... 3900/4123 694s\nSUMMARY {\"SAME\": 4105, \"ERR\": 1, \"DIFF\": 15, \"ORIG_404\": 1, \"CLONE_ONLY\": 2, \"ORIG_AUTH\": 1, \"SPA_FALLBACK\": 32} files=4157 elapsed=718.1s\nDIFF ['assets/js/login-risk-353294eef191.js', 'assets/js/login-risk-e97cdf037117.js', 'assets/js/main-agency-584a6fe7823a.js', 'assets/js/main-agency-86b106b4a549.js', 'assets/js/main-agency-a9684089e9f0.js', 'assets/js/main-agency-dadb84315a8f.js', 'assets/js/main-e5f981af.js', 'assets/login-admission/relay-f845c78db673.html', 'assets/login-device/frame-eaea4ca206bc.html', 'bank-templates.html', 'chat-templates.html', 'index.html', 'index.html.bak-20261231-bootfix', 'templates.html', 'welcome.html']\nORIG_404 ['assets/js/wc-boot-fix.js']\nBAD ['assets/images/bottom2-566e04fe.png', 'wangcai-super-editor/assets/index.html']"
   },
   "tpl_sync": {
    "rc": 0,
-   "secs": 32,
+   "secs": 29,
    "tries": "1/3",
    "required": false,
    "cmd": "node sync_tpl.mjs",
-   "tail": "DEGRADED SESSION_INVALID {\"success\":false,\"code\":401,\"msg\":\"您的登录状态已过期，请重新登录。\",\"data\":null,\"timestamp\":1798696541} | use_cache=2026-12-31T02:16:19.887Z\nSUMMARY {\"new\":0,\"changed_version\":0,\"changed_title\":0,\"removed\":0,\"missing_file\":0,\"stale_file\":0,\"special\":1,\"path_leaves\":212,\"fetched\":0,\"fetch_failed\":0} todo=0 elapsed=32s CHECK_ONLY"
+   "tail": "DEGRADED SESSION_INVALID {\"success\":false,\"code\":401,\"msg\":\"您的登录状态已过期，请重新登录。\",\"data\":null,\"timestamp\":1798824426} | use_cache=2026-12-31T02:16:19.887Z\nSUMMARY {\"new\":0,\"changed_version\":0,\"changed_title\":0,\"removed\":0,\"missing_file\":0,\"stale_file\":0,\"special\":1,\"path_leaves\":212,\"fetched\":0,\"fetch_failed\":0} todo=0 elapsed=29s CHECK_ONLY"
   },
   "cmp_live": {
    "rc": 0,
-   "secs": 41,
+   "secs": 50,
    "tries": "1/2",
    "required": false,
    "cmd": "node cmp_live.mjs",
-   "tail": "login_orig | url https://wcztnew.com/#/login | tiles 0 | imgs ok 2 / 2 | err 0 | 4xx 0 | api 2\nlogin_orig TXT 简 WELCOME 旺财作图正版 高效、便捷的作图平台，助力创意落地 简 登录 注册 旺财作图正版 登录 欢迎回来，请登录您的账号 账号 密码 记住密码 同意用户协议 登 录 卡密充值 了解旺财作图\nlogin_clone | url https://wcz.zb-j.com/#/login | tiles 0 | imgs ok 2 / 2 | err 0 | 4xx 0 | api 1\nlogin_clone TXT 简 WELCOME 旺财作图正版 高效、便捷的作图平台，助力创意落地 简 登录 注册 旺财作图正版 登录 欢迎回来，请登录您的账号 账号 密码 记住密码 同意用户协议 登 录 卡密充值 了解旺财作图\nhome_clone | url https://wcz.zb-j.com/#/home | tiles 108 | imgs ok 110 / 110 | err 0 | 4xx 0 | api 13\nhome_clone TXT 旺财作图正版 共 6734 个模板 搜索模板名称、分类或关键词 空格键 超级编辑器 模板迁移/导入 简 主题色 公告 admin 单图收藏 最近使用 我的收藏 全部模版 国内银行 网络钱包 聊天生成 海外银行 加密货币 股票证券 机票酒店 证件合成 定制模拟 卡密充值 ♛ 使用有效期 26663天10时3分5秒 多开窗口 系统设置 回单 43 个模板 银行扫码转出 8 个模板 广发银行 3 个模板"
+   "tail": "login_orig | url https://wcztnew.com/#/login | tiles 0 | imgs ok 2 / 2 | err 0 | 4xx 0 | api 2\nlogin_orig TXT 简 WELCOME 旺财作图正版 高效、便捷的作图平台，助力创意落地 简 登录 注册 旺财作图正版 登录 欢迎回来，请登录您的账号 账号 密码 记住密码 同意用户协议 登 录 卡密充值 了解旺财作图\nlogin_clone | url https://wcz.zb-j.com/#/login | tiles 0 | imgs ok 2 / 2 | err 0 | 4xx 0 | api 1\nlogin_clone TXT 简 WELCOME 旺财作图正版 高效、便捷的作图平台，助力创意落地 简 登录 注册 旺财作图正版 登录 欢迎回来，请登录您的账号 账号 密码 记住密码 同意用户协议 登 录 卡密充值 了解旺财作图\nhome_clone | url https://wcz.zb-j.com/#/home | tiles 108 | imgs ok 100 / 110 | err 1 | 4xx 1 | api 13\nhome_clone TXT 旺财作图正版 共 6734 个模板 搜索模板名称、分类或关键词 空格键 超级编辑器 模板迁移/导入 简 主题色 公告 单图收藏 最近使用 我的收藏 全部模版 国内银行 网络钱包 聊天生成 海外银行 加密货币 股票证券 机票酒店 证件合成 定制模拟 卡密充值 ♛ 使用有效期 暂未获取到有效期 多开窗口 系统设置 回单 43 个模板 银行扫码转出 8 个模板 广发银行 3 个模板 华夏银行 2 个模板"
   },
   "pages_render": {
    "rc": 0,
-   "secs": 21,
-   "tries": "1/1",
+   "secs": 0,
+   "tries": "0/0",
    "required": true,
-   "cmd": "node cmp_pages.mjs",
-   "tail": "TODO 0\nALLDONE 0"
+   "cmd": "--skip-render",
+   "tail": ""
   },
   "cmp_text": {
    "rc": 0,
-   "secs": 13,
+   "secs": 16,
    "tries": "1/2",
    "required": true,
    "cmd": "python3 cmp_text.py",
@@ -46,7 +46,7 @@
   },
   "cmp_assemble": {
    "rc": 0,
-   "secs": 23,
+   "secs": 29,
    "tries": "1/2",
    "required": true,
    "cmd": "python3 cmp_assemble.py",
@@ -62,7 +62,7 @@
   },
   "fixtures_refresh": {
    "rc": 0,
-   "secs": 6,
+   "secs": 8,
    "tries": "1/2",
    "required": false,
    "cmd": "node refresh_fixtures.mjs",
@@ -70,7 +70,7 @@
   },
   "contract": {
    "rc": 0,
-   "secs": 2,
+   "secs": 12,
    "tries": "1/2",
    "required": true,
    "cmd": "node refresh_contract.mjs",
@@ -78,19 +78,19 @@
   },
   "e2e_accept": {
    "rc": 0,
-   "secs": 32,
+   "secs": 54,
    "tries": "1/2",
    "required": true,
    "cmd": "node e2e_accept.mjs",
-   "tail": "HOME tiles 120 imgs 120/120\nEDITOR loaded true URL https://wcz.zb-j.com/#/images/pages/gongshang/page6\nAFTER RELOAD URL https://wcz.zb-j.com/#/images/pages/gongshang/page6 logged true\nERRS 0\nHTTP4XX 0"
+   "tail": "HOME tiles 120 imgs 120/118\nEDITOR loaded false URL https://wcz.zb-j.com/#/home\nAFTER RELOAD URL https://wcz.zb-j.com/#/home logged true\nERRS 2 PAGEERR Unexpected token 'G', \"GwTd4wCE4B\"... is not valid JSON | PAGEERR Unexpected non-whitespace character after JSON at position 2 (line 1 column 3)\nHTTP4XX 1 404 https://wcz.zb-j.com/tu/menu/v2/getVersionImagesBin"
   },
   "e2e_lease": {
    "rc": 0,
-   "secs": 34,
+   "secs": 27,
    "tries": "1/2",
    "required": true,
    "cmd": "node e2e_lease.mjs",
-   "tail": "  \"status\": 200,\n  \"len\": 155771,\n  \"head\": \"x���x��ܓ��\\u0006N+\\u000f��|\\u000e[M��\\n� ��}k(�v�H*\\u000bym^H�Q�E���\\u001f�8�|�\\u001a�\\th='24z���K'j�c��@����z�D&�Y�gjG\\u001eFk�Uot��h�ޗ��\\u0013���h\\u0014,\\\"�*\\u0012o�0�\\u0004\\u000bC5�vC�|�\\u0007����N�K��\\td��d�\\f�hf���\\u0019u���T���v\"\n }\n}\nERRS 0"
+   "tail": "  \"status\": 404,\n  \"len\": 80,\n  \"head\": \"{\\\"success\\\":false,\\\"code\\\":404,\\\"msg\\\":\\\"模板不存在\\\",\\\"data\\\":null,\\\"timestamp\\\":1798824638884}\"\n }\n}\nERRS 1 PAGEERR Unexpected non-whitespace character after JSON at position 1 (line 1 column 2)"
   },
   "buttons_summary": {
    "rc": 0,

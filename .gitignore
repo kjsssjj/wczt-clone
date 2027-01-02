@@ -21,3 +21,6 @@ audit/compare/phantom_wallpapers/
 audit/compare/run/
 *.b64
 *.wcdata
+
+# 本地密钥（不入库）
+server/.env

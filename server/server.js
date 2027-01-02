@@ -6,18 +6,28 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { sm2, sm4 } = require('sm-crypto');
-const SM2_PRIV = 'df7613cc4590e9eb435d922396cdf48863c1d61ba2bb2cfe21ca127eb6daa728';
+const SM2_PRIV = process.env.SM2_PRIV || '';
+if (!/^[0-9a-f]{64}$/i.test(SM2_PRIV)) {
+  console.error('[wczt-clone] 缺少环境变量 SM2_PRIV（64 位十六进制私钥），请在 /opt/wczt-clone/server/.env 配置');
+  process.exit(1);
+}
 const SM2_PUB = sm2.getPublicKeyFromPrivateKey(SM2_PRIV);
 const EXP_MS = Date.parse('2099-12-31T23:59:59+08:00');
-const sm2Enc = (obj) => Buffer.from(sm2.doEncrypt(JSON.stringify(obj), SM2_PUB, 1), 'hex').toString('base64');
+const sm2Enc = (obj) => Buffer.from(sm2.doEncrypt(JSON.stringify(obj), FE_SM2_PUB, 1), 'hex').toString('base64');
 const sm2Dec = (b64) => { try { return sm2.doDecrypt(Buffer.from(String(b64), 'base64').toString('hex'), SM2_PRIV, 1); } catch { return ''; } };
+// 服务端→前端的加密必须用前端内置私钥（Td 用 df7613cc… 解密）对应的公钥，否则前端解不开只能回退明文
+const FE_SM2_PUB = sm2.getPublicKeyFromPrivateKey('df7613cc4590e9eb435d922396cdf48863c1d61ba2bb2cfe21ca127eb6daa728');
 
 const PORT = Number(process.env.PORT || 8788);
 const FIX = path.join(__dirname, 'fixtures');
 const TPL = process.env.WCZT_TPL || (fs.existsSync(path.join(__dirname, '..', 'data', 'tpl'))
   ? path.join(__dirname, '..', 'data', 'tpl')
   : '/root/scan/wczt-8.5.5/collect/tpl');
-const SECRET = process.env.JWT_SECRET || 'wczt-local-secret';
+const SECRET = process.env.JWT_SECRET || '';
+if (!SECRET || SECRET === 'wczt-local-secret' || SECRET.length < 32) {
+  console.error('[wczt-clone] 缺少环境变量 JWT_SECRET（或过短/仍是默认值），请在 /opt/wczt-clone/server/.env 配置');
+  process.exit(1);
+}
 
 // ---- 本地持久化（我的页面 / 图库）----
 const DATA = process.env.WCZT_DATA || path.join(__dirname, '..', 'data');
@@ -47,7 +57,6 @@ const GALLERY_FILE = path.join(DATA, 'gallery.json');
 const loadJson = (f, def) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; } };
 const saveJson = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o)); };
 const nowStr = () => new Date(Date.now() + 8 * 3600e3).toISOString().replace('T', ' ').slice(0, 19);
-const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGO4efMmAAUaAoy1sJipAAAAAElFTkSuQmCC', 'base64');
 
 // ---- 云端手机栏（iphone17/18 状态栏）服务端渲染：SVG -> PNG（1206x171）----
 const { Resvg } = require('@resvg/resvg-js');
@@ -132,6 +141,56 @@ function visualSearch(body) {
 }
 const ADMIN_PWD = process.env.WCZT_ADMIN_PWD || '12345678';
 const MENU_SYNC_FILE = path.join(DATA, 'menuSync.json');
+// ---- 账号 / 计费 / 卡密 / 短信 / 站内信（本地持久化）----
+const ACCOUNTS_FILE = path.join(DATA, 'accounts.json');
+const SMS_FILE = path.join(DATA, 'smsCodes.json');
+const MAIL_FILE = path.join(DATA, 'appMail.json');
+const FREE_LOGINS_PER_DAY = 6;                        // 每日免费登录次数（原站同口径）
+const CHARGE_SECONDS_PER_LOGIN = 6 * 3600;           // 超出后每次登录扣 6 小时
+// 前端请求体 { data: <base64> } 用页面内置的“原站 SM2 公钥”加密；对应私钥同样硬编码在 main-agency（df7613cc…），
+// 因此服务端用该私钥即可解开前端提交的明文 JSON（与原站同等强度的混淆，非真保密）。
+const REQ_SM2_PRIV = 'df7613cc4590e9eb435d922396cdf48863c1d61ba2bb2cfe21ca127eb6daa728';
+const decReq = (b64) => { try { const s = sm2.doDecrypt(Buffer.from(String(b64), 'base64').toString('hex'), REQ_SM2_PRIV, 1); return s ? JSON.parse(s) : null; } catch { return null; } };
+const parseBody = (body) => {
+  if (body && typeof body.data === 'string') { const d = decReq(body.data); if (d) return d; }
+  return body || {};
+};
+const fmtTime = (ms) => new Date(Number(ms) + 8 * 3600e3).toISOString().replace('T', ' ').slice(0, 19);
+const klDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const hashPwd = (pwd) => { const salt = crypto.randomBytes(16).toString('hex'); return 'scrypt$' + salt + '$' + crypto.scryptSync(String(pwd), salt, 32).toString('hex'); };
+const verifyPwd = (pwd, stored) => {
+  try {
+    const [alg, salt, hex] = String(stored || '').split('$');
+    if (alg !== 'scrypt' || !salt || !hex) return false;
+    return crypto.timingSafeEqual(crypto.scryptSync(String(pwd), salt, 32), Buffer.from(hex, 'hex'));
+  } catch { return false; }
+};
+function loadAccounts() {
+  let db = loadJson(ACCOUNTS_FILE, null);
+  if (!db || typeof db !== 'object' || !db.users) db = { users: {}, dayCount: {}, cards: {} };
+  if (!db.dayCount) db.dayCount = {};
+  if (!db.cards) db.cards = {};
+  if (!db.users.admin) db.users.admin = { username: 'admin', password: hashPwd(ADMIN_PWD), memberExpiryMs: EXP_MS, loginId: '9063620360607846501', createdAt: nowStr() };
+  return db;
+}
+const saveAccounts = (db) => saveJson(ACCOUNTS_FILE, db);
+const cardCodeOf = (b) => {
+  if (typeof b === 'string' && b.trim()) return b.trim();
+  for (const k of ['token', 'code', 'cardCode', 'cardNo', 'cardKey', 'cardPwd', 'card', 'cdk', 'cdKey', 'key', 'num', 'value']) {
+    if (b && typeof b[k] === 'string' && b[k].trim()) return b[k].trim();
+  }
+  return '';
+};
+// 简易固定窗口限流：每 IP 每分钟（认证接口 30 次 / 其它 240 次）
+const _rl = new Map();
+function rateLimit(ip, isAuth) {
+  const t = Date.now(), limit = isAuth ? 30 : 240;
+  const e = _rl.get(ip) || { t, n: 0 };
+  if (t - e.t > 60000) { e.t = t; e.n = 0; }
+  e.n++; _rl.set(ip, e);
+  if (_rl.size > 3000) for (const [k, v] of _rl) if (t - v.t > 600000) _rl.delete(k);
+  return e.n <= limit;
+}
 const leases = new Map(); // keyId → {loginId, privateKey, publicKey, cacheKey, expiresAt}
 
 const fixture = (name, patch) => {
@@ -159,6 +218,49 @@ function verifyToken(tok) {
   try { return JSON.parse(Buffer.from(p.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString()); } catch { return null; }
 }
 
+// ---- 超级编辑器（原版）会话与网页读取 ----
+const SE_SESSIONS = new Map();
+function seFromCookie(req) {
+  const c = req.headers.cookie || '';
+  const m = c.match(/(?:^|;\s*)wcse=([a-f0-9]{48})/);
+  if (!m) return null;
+  const se = SE_SESSIONS.get(m[1]);
+  if (!se || se.exp < Date.now()) { SE_SESSIONS.delete(m[1]); return null; }
+  return se;
+}
+function seHostBlocked(host) {
+  const h = String(host || '').toLowerCase();
+  if (!h || h === 'localhost' || h.endsWith('.local') || h.endsWith('.internal')) return true;
+  if (/^127\./.test(h) || /^10\./.test(h) || /^192\.168\./.test(h) || /^169\.254\./.test(h)) return true;
+  if (/^172\.(1[6-9]|2\d|3[01])\./.test(h)) return true;
+  if (h === '0.0.0.0' || h === '[::1]' || h.includes(':')) return true;
+  return false;
+}
+async function seReadPublic(rawUrl, kind) {
+  const k = ['page', 'style', 'image'].includes(kind) ? kind : null;
+  if (!k) return { error: '不支持的资源类型' };
+  let u;
+  try { u = new URL(String(rawUrl || '')); } catch { return { error: '网页地址无效' }; }
+  if (u.protocol !== 'https:') return { error: '仅支持读取 https 网页' };
+  if (seHostBlocked(u.hostname)) return { error: '不允许读取该地址' };
+  const maxBytes = k === 'image' ? 3 * 1024 * 1024 : k === 'style' ? 1 * 1024 * 1024 : 8 * 1024 * 1024;
+  try {
+    const r = await fetch(u.href, { redirect: 'follow', signal: AbortSignal.timeout(15000),
+      headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'accept': '*/*' } });
+    if (!r.ok) return { error: '目标网页返回 ' + r.status };
+    const finalUrl = r.url;
+    if (!finalUrl.startsWith('https://')) return { error: '目标地址协议无效' };
+    if (seHostBlocked(new URL(finalUrl).hostname)) return { error: '不允许读取该地址' };
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > maxBytes) return { error: '资源过大' };
+    const type = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() || (k === 'image' ? 'image/png' : k === 'style' ? 'text/css' : 'text/html');
+    const body = k === 'image' ? buf.toString('base64') : buf.toString('utf8');
+    return { url: finalUrl, type, body };
+  } catch (e) {
+    return { error: '暂时无法读取此网页，请稍后重试或导入 HTML。' };
+  }
+}
+
 const ok = (data, extra = {}) => JSON.stringify({ success: true, code: 200, msg: '操作成功', data, timestamp: Date.now(), ...extra });
 const fail = (code, msg) => JSON.stringify({ success: false, code, msg, data: null, timestamp: Date.now() });
 
@@ -175,43 +277,134 @@ const server = http.createServer(async (req, res) => {
   const p = u.pathname;
   const m = req.method;
   if (m === 'OPTIONS') return send(res, 204, '');
+  // ---- 限流（每 IP 每分钟：认证接口 30 次、其余 240 次）----
+  const _ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '';
+  if (!rateLimit(_ip, p.startsWith('/tu/auth/'))) return send(res, 429, fail(429, '请求过于频繁，请稍后再试'), { 'retry-after': '60' });
 
   // ---- 认证 ----
   if (p === '/tu/auth/login/device-status') {
     return send(res, 200, ok({ deviceTrust: true, riskFirst: true }));
   }
   if (p === '/tu/auth/login') {
-    const body = await readBody(req);
-    const token = signToken({ loginType: 'login', loginId: '9063620360607846501', rnStr: 'clone', iat: Math.floor(Date.now() / 1000) });
-    return send(res, 200, ok({ token, loginId: '9063620360607846501', loginType: 'login', rnStr: 'clone', loginPolicy: { status: 'SUCCESS', deductedSeconds: 0 }, memberExpiry: '2099-12-31 23:59:59' }, { msg: '' }));
+    const b = parseBody(await readBody(req));
+    const uname = String(b.username || '').trim();
+    const pwd = String(b.password || '');
+    if (!uname || !pwd) return send(res, 200, fail(400, '请输入账号和密码'));
+    const db = loadAccounts();
+    const acc = db.users[uname];
+    if (!acc || !verifyPwd(pwd, acc.password)) return send(res, 200, fail(400, '账号或密码错误'));
+    // 每日免费 6 次；超出后走原站确认流程（CONFIRM_REQUIRED → 带 loginConfirmationToken 再次提交才扣 6 小时）
+    const day = klDay();
+    const dkey = uname + '|' + day;
+    const usedToday = db.dayCount[dkey] || 0;
+    const needCharge = usedToday >= FREE_LOGINS_PER_DAY;
+    const confirmTok = String(b.loginConfirmationToken || '');
+    if (needCharge) {
+      const conf = confirmTok ? verifyToken(confirmTok) : null;
+      const okConf = conf && conf.purpose === 'login-confirm' && conf.uname === uname;
+      if (!okConf) {
+        const ct = signToken({ purpose: 'login-confirm', uname, exp: Math.floor(Date.now() / 1000) + 180 });
+        return send(res, 200, ok({ loginPolicy: { status: 'CONFIRM_REQUIRED', confirmationToken: ct,
+          message: '今日免费登录次数（' + FREE_LOGINS_PER_DAY + ' 次）已用完，本次登录将扣除 ' + (CHARGE_SECONDS_PER_LOGIN / 3600) + ' 小时使用时间，当前剩余时长 ' + fmtTime(acc.memberExpiryMs) + '。' } }, { msg: '' }));
+      }
+      if (acc.memberExpiryMs - CHARGE_SECONDS_PER_LOGIN * 1000 <= Date.now()) {
+        return send(res, 200, ok({ loginPolicy: { status: 'EXPIRED', message: '会员使用时间不足 ' + (CHARGE_SECONDS_PER_LOGIN / 3600) + ' 小时，无法登录，请使用卡密充值。' } }, { msg: '' }));
+      }
+    }
+    const deduct = needCharge ? CHARGE_SECONDS_PER_LOGIN : 0;
+    acc.memberExpiryMs -= deduct * 1000;
+    db.dayCount[dkey] = usedToday + 1;
+    if (Object.keys(db.dayCount).length > 500) for (const k of Object.keys(db.dayCount)) if (!k.endsWith('|' + day)) delete db.dayCount[k];
+    saveAccounts(db);
+    const loginId = String(acc.loginId || '9063620360607846501');
+    const token = signToken({ loginType: 'login', loginId, rnStr: 'clone', uname, iat: Math.floor(Date.now() / 1000) });
+    return send(res, 200, ok({ token, loginId, loginType: 'login', rnStr: 'clone', loginPolicy: { status: 'SUCCESS', deductedSeconds: deduct }, memberExpiry: fmtTime(acc.memberExpiryMs) }, { msg: '' }));
   }
   if (p === '/tu/auth/session-check') {
     const tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
     return verifyToken(tok) ? send(res, 200, ok(null)) : send(res, 401, fail(401, '未登录'));
   }
-  if (p === '/tu/auth/94108ea821b84bfc92566be989736d2b') {
-    await readBody(req);
-    return send(res, 200, ok({ memberExpiry: '2099-12-31 23:59:59' }, { msg: '卡密使用成功' }));
-  }
-  if (p === '/tu/auth/e526dafab0fc4fd0a9b69ad096f06f94') {
-    await readBody(req);
-    return send(res, 200, ok({ memberExpiry: '2099-12-31 23:59:59' }, { msg: '充值成功' }));
+  if (p === '/tu/auth/94108ea821b84bfc92566be989736d2b' || p === '/tu/auth/e526dafab0fc4fd0a9b69ad096f06f94') {
+    const b = parseBody(await readBody(req));
+    const tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const sess = verifyToken(tok);
+    const db = loadAccounts();
+    const uname = String((sess && sess.uname) || b.username || '').trim();
+    const acc = uname && db.users[uname];
+    if (!acc) return send(res, 200, fail(401, '请先登录后再使用卡密'));
+    const code = cardCodeOf(b);
+    if (!code) return send(res, 200, fail(400, '请输入卡密'));
+    const card = db.cards[code];
+    if (!card) return send(res, 200, fail(400, '卡密不存在'));
+    if (card.used) return send(res, 200, fail(400, '卡密已被使用'));
+    acc.memberExpiryMs = Math.max(Date.now(), Number(acc.memberExpiryMs) || 0) + Number(card.seconds || 0) * 1000;
+    card.used = true; card.usedAt = nowStr(); card.usedBy = uname;
+    saveAccounts(db);
+    return send(res, 200, ok({ memberExpiry: fmtTime(acc.memberExpiryMs), planSeconds: Number(card.seconds || 0), planName: card.name || '' }, { msg: '卡密使用成功' }));
   }
 
-  // 超级编辑器：克隆版自写最小子应用（web/wangcai-super-editor/assets/index.html）
+  // 超级编辑器：原版前端资源 + 原站同款会话/授权/网页读取接口（assets 来自原站 /wangcai-super-editor/assets/）
   if (p === '/wangcai-super-editor/session') {
     await readBody(req);
     const tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
     const sess = verifyToken(tok);
-    if (!sess) return send(res, 401, fail(401, '请先登录'));
-    return send(res, 200, ok({ accountId: sess.loginId || '9063620360607846501', sessionId: crypto.randomBytes(8).toString('hex'), url: '/wangcai-super-editor/assets/index.html', expiresIn: 7200 }));
+    if (!sess) return send(res, 401, JSON.stringify({ message: '请从已登录的旺财首页打开超级编辑器' }));
+    const db = loadAccounts();
+    const acc = db.users[sess.uname];
+    if (!acc) return send(res, 401, JSON.stringify({ message: '请从已登录的旺财首页打开超级编辑器' }));
+    if (Number(acc.memberExpiryMs || 0) <= Date.now()) return send(res, 403, JSON.stringify({ message: '请使用有效的作图会员账号' }));
+    const sid = crypto.randomBytes(24).toString('hex');
+    SE_SESSIONS.set(sid, { uname: sess.uname, accountId: String(sess.loginId || acc.loginId || '9063620360607846501'), exp: Date.now() + 30 * 60e3 });
+    if (SE_SESSIONS.size > 200) for (const [k, v] of SE_SESSIONS) if (v.exp < Date.now()) SE_SESSIONS.delete(k);
+    res.setHeader('set-cookie', 'wcse=' + sid + '; Path=/wangcai-super-editor; HttpOnly; SameSite=Lax; Max-Age=1800; Secure');
+    return send(res, 200, ok({ accountId: String(sess.loginId || acc.loginId || '9063620360607846501') }));
+  }
+  if (p === '/wangcai-super-editor/authorize') {
+    if (m !== 'POST') return send(res, 405, JSON.stringify({ message: 'Method Not Allowed' }));
+    const se = seFromCookie(req);
+    if (!se) return send(res, 401, JSON.stringify({ message: '编辑器登录状态已失效，请从作图首页重新打开' }));
+    const db = loadAccounts();
+    const acc = db.users[se.uname];
+    if (!acc || Number(acc.memberExpiryMs || 0) <= Date.now()) return send(res, 403, JSON.stringify({ message: '请使用有效的完整作图会员账号打开超级编辑器' }));
+    se.exp = Date.now() + 30 * 60e3;
+    return send(res, 200, JSON.stringify({ accountId: se.accountId, validForMillis: 10000 }));
+  }
+  if (p === '/wangcai-super-editor/read-public') {
+    if (m !== 'POST') return send(res, 405, JSON.stringify({ message: 'Method Not Allowed' }));
+    const se = seFromCookie(req);
+    if (!se) return send(res, 401, JSON.stringify({ message: '编辑器登录状态已失效，请从作图首页重新打开' }));
+    const b = await readBody(req);
+    const out = await seReadPublic(b.url, b.kind);
+    if (out.error) return send(res, 400, JSON.stringify({ message: out.error }));
+    return send(res, 200, JSON.stringify(out));
+  }
+  if (p === '/wangcai-super-editor' || p === '/wangcai-super-editor/' || p === '/wangcai-super-editor/assets/index.html') {
+    const se = seFromCookie(req);
+    if (!se) {
+      // 工作台外部直接打开：有登录态则自动换会话并在整页 iframe 里运行原版编辑器；无登录态给出说明
+      const html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>超级编辑器</title>'
+        + '<body style="margin:0;font-family:system-ui,sans-serif;color:#333;background:#f5f6f8">'
+        + '<div id="tip" style="padding:40px"><h2>超级编辑器</h2><p id="m">正在检查登录状态…</p></div>'
+        + '<script>(async()=>{const m=document.getElementById("m");const k="c9008d17682b448aaefbcb518c293a49";'
+        + 'const t=localStorage.getItem(k);if(!t){m.textContent="请先登录旺财作图，或从首页点击「超级编辑器」打开。";return}'
+        + 'try{const r=await fetch("/wangcai-super-editor/session",{method:"POST",credentials:"same-origin",headers:{Authorization:"Bearer "+t}});'
+        + 'if(!r.ok){const j=await r.json().catch(()=>({}));m.textContent=(j&&j.message)||"请从已登录的旺财作图首页点击「超级编辑器」打开。";return}'
+        + 'const f=document.createElement("iframe");f.dataset.sessionKey=k;f.src="/wangcai-super-editor/assets/index.html";'
+        + 'f.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0";document.body.replaceChildren(f);'
+        + '}catch(e){m.textContent="暂时无法打开超级编辑器，请稍后重试。"}})()</script></body>';
+      res.writeHead(401, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+      return res.end(html);
+    }
+    const f = path.join(__dirname, '..', 'web', 'wangcai-super-editor', 'assets', 'index.html');
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    return res.end(fs.readFileSync(f));
   }
   if (p.startsWith('/wangcai-super-editor/')) {
     if (!/^\/wangcai-super-editor\/[A-Za-z0-9._\/-]+$/.test(p) || p.includes('..')) return send(res, 400, fail(400, '非法路径'));
     const f = path.join(__dirname, '..', 'web', p.replace(/^\/+/, ''));
     if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return send(res, 404, fail(404, '未找到资源'));
     const ext = path.extname(f).toLowerCase();
-    const type = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' }[ext] || 'application/octet-stream';
+    const type = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.mjs': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' }[ext] || 'application/octet-stream';
     res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache' });
     return res.end(fs.readFileSync(f));
   }
@@ -322,7 +515,14 @@ const server = http.createServer(async (req, res) => {
     const g = loadJson(GALLERY_FILE, { types: [], images: [] });
     return send(res, 200, ok(g.images.filter(i => !type || i.type === type)));
   }
-  if (p === '/tu/appMail' && m === 'POST') { await readBody(req); return send(res, 200, ok(null)); }
+  if (p === '/tu/appMail' && m === 'POST') {
+    const body = (await readBody(req)) || {};
+    const db = loadJson(MAIL_FILE, { seq: 0, list: [] });
+    const pageSize = Math.max(1, Math.min(100, Number(body.pageSize || body.size || 20) || 20));
+    const pageNum = Math.max(1, Number(body.pageNum || body.current || 1) || 1);
+    const all = [...(db.list || [])].sort((a, b) => b.id - a.id);
+    return send(res, 200, ok({ records: all.slice((pageNum - 1) * pageSize, pageNum * pageSize), total: all.length, current: pageNum, size: pageSize, pages: Math.ceil(all.length / pageSize) }));
+  }
   if (p === '/tu/menu/mobile-bar/render' && m === 'POST') {
     const raw = await readBody(req);
     let model = {};
@@ -331,14 +531,22 @@ const server = http.createServer(async (req, res) => {
     const key = JSON.stringify(model);
     let png = _mbCache.get(key);
     if (!png) {
-      try { png = renderMobileBar(model); } catch (e) { png = PNG_1X1; }
+      try { png = renderMobileBar(model); }
+      catch (e) {
+        console.warn('[mobile-bar] render failed: ' + e.message + ' model=' + key.slice(0, 200));
+        try { png = renderMobileBar({ time: String(model.time || '00:00').slice(0, 12), battery: Number(model.battery) || 0, signal: Number(model.signal) || 0, wifi: Number(model.wifi) || 0 }); } catch { png = null; }
+      }
+      if (!png) return send(res, 500, fail(500, '状态栏渲染失败'));
       _mbCache.set(key, png);
       while (_mbCache.size > 64) _mbCache.delete(_mbCache.keys().next().value);
     }
     res.writeHead(200, { 'content-type': 'image/png', 'content-length': png.length, 'cache-control': 'no-store', 'access-control-allow-origin': '*' });
     return res.end(png);
   }
-  if (p === '/tu/appTuPageApp/list') return send(res, 200, ok([]));
+  if (p === '/tu/appTuPageApp/list') {
+    const list = loadJson(PAGES_FILE, { list: [], seq: 0 }).list || [];
+    return send(res, 200, ok(list.map(x => ({ id: x.id, title: x.title, type: x.type, createTime: x.createTime, updateTime: x.updateTime, status: x.status }))));
+  }
   // ---- 文件云（本地模拟） ----
   if (p === '/tu/fileCloud/getCode') return send(res, 200, ok({ code: 'CLOUD99', expireAt: Date.now() + 86400e3, pathUrl: '', userId: 1, url: '/api/content/wangcai/images/' }));
   if (p === '/tu/fileCloud/apply') return send(res, 200, ok(null));
@@ -368,10 +576,8 @@ const server = http.createServer(async (req, res) => {
   // ---- 二次密码 / 锁屏临时密码：真实校验，不再永远成功 ----
   if (p === '/tu/menu/verifyPassword' || p === '/tu/auth/lockScreen/verifyTempPassword') {
     const body = (await readBody(req)) || {};
-    let pwd = typeof body.password === 'string' ? body.password : undefined;
-    if (pwd === undefined && typeof body.data === 'string') {
-      try { pwd = JSON.parse(sm2Dec(body.data)).password; } catch { pwd = undefined; }
-    }
+    const b = parseBody(body);
+    const pwd = typeof b.password === 'string' ? b.password : undefined;
     if (pwd !== undefined && pwd === ADMIN_PWD) return send(res, 200, ok(true));
     return send(res, 200, fail(400, '密码错误'));
   }
@@ -394,10 +600,54 @@ const server = http.createServer(async (req, res) => {
     if (m === 'POST' && body && body.data) { db.profile = body; saveJson(MENU_SYNC_FILE, db); }
     return send(res, 200, ok(db.profile));
   }
-  // ---- 未实现的账号类接口：显式报错，不再伪装成功 ----
-  if (p === '/tu/auth/01f3df85bac2473689957a8385450397' || p === '/tu/auth/c596907d4c244a7199741e126618c4a5' || p === '/tu/auth/6e628669cbb54b98b257d88c0de1c457') {
-    await readBody(req);
-    return send(res, 200, fail(501, '克隆站未实现该接口'));
+  // ---- 账号类：注册（c596907d）/ 短信验证码（01f3df85）/ 登录策略配置（6e628669）----
+  if (p === '/tu/auth/c596907d4c244a7199741e126618c4a5' && m === 'POST') {
+    const b = parseBody(await readBody(req));
+    const uname = String(b.username || '').trim();
+    const pwd = String(b.password || '');
+    if (!/^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/.test(uname)) return send(res, 200, fail(400, '账号需为 3-20 位字母、数字、下划线或中文'));
+    if (pwd.length < 6 || pwd.length > 64) return send(res, 200, fail(400, '密码需 6-64 位'));
+    const db = loadAccounts();
+    if (db.users[uname]) return send(res, 200, fail(400, '账号已存在'));
+    // 卡密注册：传了 tokenPassword 就必须是有效未使用的卡密；没传则赠送 1 天体验时长
+    let grantMs = 86400e3, usedCode = '';
+    const cardCode = String(b.tokenPassword || '').trim();
+    if (cardCode) {
+      const card = db.cards[cardCode];
+      if (!card) return send(res, 200, fail(400, '卡密不存在'));
+      if (card.used) return send(res, 200, fail(400, '卡密已被使用'));
+      grantMs = Number(card.seconds || 0) * 1000;
+      card.used = true; card.usedAt = nowStr(); card.usedBy = uname; usedCode = cardCode;
+    }
+    const now = Date.now();
+    db.users[uname] = { username: uname, password: hashPwd(pwd), memberExpiryMs: now + grantMs,
+      adminPassword: b.adminPassword ? hashPwd(String(b.adminPassword)) : undefined,
+      loginId: String(9063620360607846502n + BigInt(Object.keys(db.users).length)), createdAt: nowStr() };
+    saveAccounts(db);
+    return send(res, 200, ok({ username: uname, memberExpiry: fmtTime(db.users[uname].memberExpiryMs) },
+      { msg: usedCode ? '注册成功，卡密已绑定并充值时长' : '注册成功，赠送 1 天体验时长' }));
+  }
+  if (p === '/tu/auth/01f3df85bac2473689957a8385450397' && m === 'POST') {
+    const b = parseBody(await readBody(req));
+    const phone = String(b.phone || b.mobile || '').replace(/\D/g, '');
+    if (!/^1\d{10}$/.test(phone)) return send(res, 200, fail(400, '手机号格式不正确'));
+    const sms = loadJson(SMS_FILE, {});
+    if (b.code) {   // 校验验证码并消费
+      const rec = sms[phone];
+      if (!rec || rec.code !== String(b.code) || rec.expiresAt < Date.now()) return send(res, 200, fail(400, '验证码错误或已过期'));
+      delete sms[phone]; saveJson(SMS_FILE, sms);
+      return send(res, 200, ok({ verified: true }, { msg: '验证通过' }));
+    }
+    const code = String(crypto.randomInt(100000, 999999));
+    sms[phone] = { code, scene: String(b.scene || 'register'), expiresAt: Date.now() + 300e3, sentAt: Date.now() };
+    for (const k of Object.keys(sms)) if (sms[k].expiresAt < Date.now() - 86400e3) delete sms[k];
+    saveJson(SMS_FILE, sms);
+    console.log('[sms] ' + phone + ' -> ' + code);
+    return send(res, 200, ok({ sent: true, expireIn: 300, maskedPhone: phone.slice(0, 3) + '****' + phone.slice(-4) }, { msg: '验证码已生成（本地模拟短信通道：验证码写入服务日志与 data/smsCodes.json）' }));
+  }
+  if (p === '/tu/auth/6e628669cbb54b98b257d88c0de1c457') {
+    return send(res, 200, ok({ registerEnabled: true, smsEnabled: true, smsProvider: 'local-mock',
+      freeLoginsPerDay: FREE_LOGINS_PER_DAY, chargeHoursPerLogin: CHARGE_SECONDS_PER_LOGIN / 3600, trialHours: 24, version: '8.5.5' }));
   }
   // 版本检查：原站回 data/data2/data3（SM4+AES 加密或明文 JSON，客户端先试解密再回退 JSON.parse）
   if (p === '/tu/appTuPageApp/checkVersion') {
@@ -408,7 +658,14 @@ const server = http.createServer(async (req, res) => {
   if (p === '/tu/auth/93cf4ce754194351a675625164908fa0') { await readBody(req); return send(res, 200, ok({ versionData: '843d9fa4a7754a35858ce4a575d8b067', userId: null })); }
   if (p === '/tu/auth/7e1543c072a74a06b7b900994ed26b33') {
     await readBody(req);
-    const payload = { expirationTime: EXP_MS, username: 'admin', serverTime: Date.now(), expirationTimeMillis: EXP_MS - 1 };
+    const tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const sess = verifyToken(tok);
+    const db = loadAccounts();
+    const acc = (sess && db.users[sess.uname]) || db.users.admin || { memberExpiryMs: EXP_MS };
+    const expMs = Number(acc.memberExpiryMs) || EXP_MS;
+    const nowMs = Date.now();
+    const payload = { username: (sess && sess.uname) || 'admin', serverTime: nowMs,
+      expirationTime: fmtTime(expMs), expirationTimeMillis: expMs, expirationTimeType: null, expirationTimeTypeMillis: null };
     return send(res, 200, ok({ data: sm2Enc(payload), data2: null, data3: null }));
   }
 
@@ -421,7 +678,7 @@ const server = http.createServer(async (req, res) => {
     // 支持前端 SM2 加密 body：{ data: Ed(JSON.stringify({imagesId, keyId, versions...})) } → 解密取 imagesId 与 keyId
     if (typeof body.data === 'string') {
       try {
-        const d = JSON.parse(sm2Dec(body.data));
+        const d = decReq(body.data);
         if (d) {
           if (!id) id = d.imagesId || d.code || d.id;
           if (!bodyKeyId) bodyKeyId = d.keyId;
@@ -450,11 +707,10 @@ const server = http.createServer(async (req, res) => {
       })();
     }
 
-    // 明文回退（无租约时，原站逻辑兼容）
-    res.writeHead(200, { 'content-type': 'application/octet-stream', 'content-encoding': 'gzip', 'x-template-codec': 'gzip', 'x-encrypted-key': 'plain', 'access-control-allow-origin': '*' });
-    const _ms2 = Date.now() - _t0;
-    if (_ms2 > 300) console.warn(`[bin] ${id} ${_ms2}ms plain`);
-    return res.end(gzBuf);
+    // 加密下发：必须已登录且持有有效租约，否则不下发任何模板字节（已移除明文回退）
+    const _tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    if (!verifyToken(_tok)) return send(res, 401, fail(401, '未登录，不能获取模板数据'));
+    return send(res, 400, fail(400, '缺少加密租约 keyId，请先调用 /tu/menu/cache-access'));
   }
 
   // ---- 兜底 ----

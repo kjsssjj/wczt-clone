@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="mobile-runtime.css">
+<style>
+@font-face{font-family:WC_IH;src:url(mobile-clock.woff2)}
+html,body{margin:0;overflow:hidden;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#bar{width:1300px;transform-origin:top left;pointer-events:none;position:relative}
+#bar[data-model="iphone14"]{font-family:WC_IH,-apple-system,sans-serif}
+#bar img{vertical-align:middle} .statusMain{display:flex;position:relative}
+.clock-baseline{display:inline-block;width:0;height:0;vertical-align:baseline}
+.notification-icons img{display:block;flex:none}
+</style>
+<script src="mobile-catalog.js" defer></script><script src="mobile-runtime.js" defer></script>
+</head><body><div id="bar" aria-hidden="true"></div></body></html>
