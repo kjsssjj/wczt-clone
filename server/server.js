@@ -181,10 +181,10 @@ const cardCodeOf = (b) => {
   }
   return '';
 };
-// 简易固定窗口限流：每 IP 每分钟（认证接口 30 次 / 其它 240 次）
+// 简易固定窗口限流：每 IP 每分钟（认证接口 120 次 / 其它 240 次；计数器按 IP 共享，认证阈值需高于普通流量峰值防误伤）
 const _rl = new Map();
 function rateLimit(ip, isAuth) {
-  const t = Date.now(), limit = isAuth ? 30 : 240;
+  const t = Date.now(), limit = isAuth ? 120 : 240;
   const e = _rl.get(ip) || { t, n: 0 };
   if (t - e.t > 60000) { e.t = t; e.n = 0; }
   e.n++; _rl.set(ip, e);
@@ -277,7 +277,7 @@ const server = http.createServer(async (req, res) => {
   const p = u.pathname;
   const m = req.method;
   if (m === 'OPTIONS') return send(res, 204, '');
-  // ---- 限流（每 IP 每分钟：认证接口 30 次、其余 240 次）----
+  // ---- 限流（每 IP 每分钟：认证接口 120 次、其余 240 次）----
   const _ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '';
   if (!rateLimit(_ip, p.startsWith('/tu/auth/'))) return send(res, 429, fail(429, '请求过于频繁，请稍后再试'), { 'retry-after': '60' });
 
