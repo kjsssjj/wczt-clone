@@ -641,24 +641,62 @@ const server = http.createServer(async (req, res) => {
     if (pwd !== undefined && pwd === ADMIN_PWD) return send(res, 200, ok(true));
     return send(res, 200, fail(400, '密码错误'));
   }
-  // ---- 菜单云同步（本地落盘） ----
+  // ---- 菜单云同步（按账号隔离、原子落盘 data/menuSync.json，重启不丢、跨设备可同步） ----
+  // 写入：POST，需登录；body 经 SM2/明文解析后按账号存为内容记录
   if (p === '/tu/menu/c3d7e9a1b5f2048697acde2f135b2468' && m === 'POST') {
-    const body = await readBody(req);
-    const db = loadJson(MENU_SYNC_FILE, { profile: null, contents: [] });
-    db.contents.push({ id: db.contents.length + 1, at: nowStr(), body });
+    const sess = sessionOf(req);
+    if (!sess) return send(res, 401, fail(401, '未登录'));
+    const b = parseBody((await readBody(req)) || {});
+    const items = Array.isArray(b && b.contents) ? b.contents : (Array.isArray(b) ? b : [b]);
+    if (!items.length || items.every(x => x == null || (typeof x === 'object' && !Object.keys(x).length))) {
+      return send(res, 400, fail(400, '同步内容为空'));
+    }
+    const db = loadMenuSync(); const acc = menuSyncAccount(db, sess);
+    const ids = [];
+    for (const it of items) {
+      if (it == null) continue;
+      const id = ++acc.seq;
+      acc.contents.push({ id, at: nowStr(), body: it });
+      ids.push(id);
+    }
+    if (acc.contents.length > MENU_SYNC_MAX_CONTENTS) acc.contents = acc.contents.slice(-MENU_SYNC_MAX_CONTENTS);
     saveJson(MENU_SYNC_FILE, db);
-    return send(res, 200, ok(db.contents.length));
+    return send(res, 200, ok({ ids, count: acc.contents.length }));
   }
+  // 读回：① 前端批量模板下发 {versions:[...], keyId} → 租约加密的模板配置数组（Cre 解密）
+  //       ② 无 versions → 当前账号已同步内容列表（与写入读写一致）
   if (p === '/tu/menu/d4e8f0a2b6c31597acdef012346c5789') {
-    await readBody(req);
-    const db = loadJson(MENU_SYNC_FILE, { profile: null, contents: [] });
-    return send(res, 200, ok(db.contents.map(x => x.body)));
+    const sess = sessionOf(req);
+    if (!sess) return send(res, 401, fail(401, '未登录'));
+    const b = parseBody((await readBody(req)) || {});
+    if (Array.isArray(b.versions)) {
+      if (b.versions.length > 100) return send(res, 400, fail(400, 'versions 过多（单次≤100）'));
+      const keyId = String(b.keyId || '');
+      if (!keyId) return send(res, 400, fail(400, '缺少加密租约 keyId，请先调用 /tu/menu/cache-access'));
+      const lease = leases.get(keyId);
+      // 租约失效用非 401 码：前端 W9 遇 401 会清登录态，_re 需静默刷新租约重试
+      if (!lease || lease.expiresAt < Date.now()) { if (lease) leases.delete(keyId); return send(res, 200, fail(400, '密钥已失效，请重新获取')); }
+      if (String(lease.loginId) !== String(sess.loginId)) return send(res, 200, fail(400, '租约与当前账号不符'));
+      const items = resolveTemplateVersions(b.versions);
+      const keyStr = crypto.randomBytes(8).toString('hex');                 // 16 位 SM4 会话密钥
+      const ct = sm4Ecb(keyStr, Buffer.from(JSON.stringify(items), 'utf8')); // SM4-ECB(JSON 数组)
+      const data2 = Buffer.from(sm2.doEncrypt(keyStr, lease.publicKey, 1), 'hex').toString('base64'); // SM2(密钥)→base64
+      return send(res, 200, ok({ data: ct.toString('hex'), data2 }));
+    }
+    const db = loadMenuSync(); const acc = menuSyncAccount(db, sess);
+    return send(res, 200, ok(acc.contents.map(x => x.body)));
   }
+  // 菜单 profile 同步：按账号存取（与内容同步共用 menuSync.json）
   if (p === '/tu/menu/f8e2a1c94b6d4037a5e7c9d2b4f6083') {
-    const body = await readBody(req);
-    const db = loadJson(MENU_SYNC_FILE, { profile: null, contents: [] });
-    if (m === 'POST' && body && body.data) { db.profile = body; saveJson(MENU_SYNC_FILE, db); }
-    return send(res, 200, ok(db.profile));
+    const sess = sessionOf(req);
+    if (!sess) return send(res, 401, fail(401, '未登录'));
+    const raw = (await readBody(req)) || {};
+    const db = loadMenuSync(); const acc = menuSyncAccount(db, sess);
+    if (m === 'POST') {
+      const b = parseBody(raw);
+      if (b && typeof b === 'object' && Object.keys(b).length) { acc.profile = b; acc.profileAt = nowStr(); saveJson(MENU_SYNC_FILE, db); }
+    }
+    return send(res, 200, ok(acc.profile));
   }
   // ---- 账号类：注册（c596907d）/ 短信验证码（01f3df85）/ 登录策略配置（6e628669）----
   if (p === '/tu/auth/c596907d4c244a7199741e126618c4a5' && m === 'POST') {
