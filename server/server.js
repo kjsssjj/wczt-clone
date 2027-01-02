@@ -54,8 +54,14 @@ function sm4Ecb(keyStr, buf) {
 }
 const PAGES_FILE = path.join(DATA, 'appPages.json');
 const GALLERY_FILE = path.join(DATA, 'gallery.json');
-const loadJson = (f, def) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; } };
-const saveJson = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o)); };
+const loadJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+// 原子写：先写同目录临时文件再 rename，避免写入中途崩溃留下半截 JSON（重启后数据仍在）
+const saveJson = (f, o) => {
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  const tmp = f + '.' + process.pid + '.' + Date.now() + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(o));
+  fs.renameSync(tmp, f);
+};
 const nowStr = () => new Date(Date.now() + 8 * 3600e3).toISOString().replace('T', ' ').slice(0, 19);
 
 // ---- 云端手机栏（iphone17/18 状态栏）服务端渲染：SVG -> PNG（1206x171）----
@@ -192,6 +198,61 @@ function rateLimit(ip, isAuth) {
   return e.n <= limit;
 }
 const leases = new Map(); // keyId → {loginId, privateKey, publicKey, cacheKey, expiresAt}
+const LEASE_TTL_MS = 114000;
+// 登录会话提取（Authorization: Bearer <token>）
+const sessionOf = (req) => verifyToken((req.headers.authorization || '').replace(/^Bearer\s+/i, ''));
+
+// ---- 菜单云同步：按账号（loginId）隔离持久化到 data/menuSync.json ----
+// 结构 { accounts: { <loginId>: { uname, profile, profileAt, seq, contents:[{id,at,body}] } } }
+const loadMenuSync = () => {
+  const db = loadJson(MENU_SYNC_FILE, null);
+  if (db && typeof db === 'object' && db.accounts && typeof db.accounts === 'object') return db;
+  return { accounts: {} }; // 旧版全局单文件结构无账号维度，迁移为按账号存储（旧全局测试数据丢弃）
+};
+const menuSyncAccount = (db, sess) => {
+  const k = String(sess.loginId);
+  if (!db.accounts[k]) db.accounts[k] = { uname: sess.uname, profile: null, profileAt: null, seq: 0, contents: [] };
+  const a = db.accounts[k];
+  if (!Array.isArray(a.contents)) a.contents = [];
+  if (typeof a.seq !== 'number') a.seq = a.contents.reduce((mx, c) => Math.max(mx, c.id || 0), 0);
+  a.uname = sess.uname;
+  return a;
+};
+const MENU_SYNC_MAX_CONTENTS = 500; // 每账号保留最近 N 条，防止无限增长
+
+// ---- 模板版本索引：imagesVersion -> 模板 code（来自 menu.json），供菜单内容批量下发 ----
+let _verIndex = null, _verMtime = -1;
+const versionIndex = () => {
+  const mf = path.join(DATA, 'menu.json');
+  let mt = -1; try { mt = fs.statSync(mf).mtimeMs; } catch {}
+  if (_verIndex && mt === _verMtime) return _verIndex;
+  const map = new Map();
+  const menu = loadJson(mf, []);
+  for (const cat of (Array.isArray(menu) ? menu : [])) {
+    for (const it of (cat && cat.itme) || []) {
+      if (it && it.imagesVersion && it.url) map.set(String(it.imagesVersion), String(it.url));
+    }
+  }
+  _verIndex = map; _verMtime = mt;
+  return map;
+};
+// 按版本取模板首份配置（cfg[0]，含 imagesId/imageVersion/imagesData），与单模板 bin 下发同形态
+const resolveTemplateVersions = (versions) => {
+  const idx = versionIndex();
+  const out = [], seen = new Set();
+  for (const v of versions) {
+    const ver = String(v);
+    if (seen.has(ver)) continue; seen.add(ver);
+    const code = idx.get(ver);
+    if (!code) continue;
+    const f = path.join(TPL, code + '.json');
+    let t; try { t = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { continue; }
+    const c0 = t && t.cfg && t.cfg[0];
+    if (!c0) continue;
+    try { out.push(typeof c0 === 'string' ? JSON.parse(c0) : c0); } catch {}
+  }
+  return out;
+};
 
 const fixture = (name, patch) => {
   const p = path.join(FIX, name);
@@ -441,27 +502,26 @@ const server = http.createServer(async (req, res) => {
   }
   // 模板本地缓存加密租约（原站反克隆安全层）：客户端生成 RSA-OAEP 公钥 → 服务端用它加密缓存密钥与私钥
   if (p === '/tu/menu/cache-access') {
-    const body = (await readBody(req)) || {};
-    const tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-    const sess = verifyToken(tok);
-    if (!sess) return send(res, 200, fail(401, '未登录'));
+    const body = parseBody((await readBody(req)) || {}); // 兼容明文 {publicKey}（前端 W9）与 SM2 {data}
+    const sess = sessionOf(req);
+    if (!sess) return send(res, 401, fail(401, '未登录'));
     const pubB64 = typeof body.publicKey === 'string' ? body.publicKey : (body.publicKey && body.publicKey.publicKey) || '';
     let pubBuf;
     try { pubBuf = Buffer.from(pubB64, 'base64'); } catch { pubBuf = null; }
-    if (!pubBuf || pubBuf.length < 162) return send(res, 200, fail(400, '缺少公钥 publicKey'));
+    if (!pubBuf || pubBuf.length < 162) return send(res, 400, fail(400, '缺少公钥 publicKey'));
     const keyPair = sm2.generateKeyPairHex();                        // 每份租约独立一套 SM2 密钥对
     const keyId = crypto.randomUUID();
     const cacheKeyPlain = crypto.randomBytes(32).toString('base64'); // 前端 base64→32 字节，作本地缓存 AES-GCM 密钥
     let pubKey;
     try { pubKey = crypto.createPublicKey({ key: pubBuf, format: 'der', type: 'spki' }); }
-    catch { return send(res, 200, fail(400, '公钥无效')); }
+    catch { return send(res, 400, fail(400, '公钥无效')); }
     const rsaEnc = (s) => crypto.publicEncrypt(
       { key: pubKey, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' },
       Buffer.from(s, 'utf8')).toString('base64');
     let cacheKey, privateKey;
     try { cacheKey = rsaEnc(cacheKeyPlain); privateKey = rsaEnc(keyPair.privateKey); }
-    catch { return send(res, 200, fail(400, '公钥无效')); }
-    const validForMillis = 114000;
+    catch { return send(res, 400, fail(400, '公钥无效')); }
+    const validForMillis = LEASE_TTL_MS;
     leases.set(keyId, { loginId: String(sess.loginId), privateKey: keyPair.privateKey, publicKey: keyPair.publicKey, cacheKey: cacheKeyPlain, expiresAt: Date.now() + validForMillis });
     if (leases.size > 200) { const now = Date.now(); for (const [k, v] of leases) if (v.expiresAt < now) leases.delete(k); }
     return send(res, 200, ok({ accountId: String(sess.loginId), cacheKey, cacheProtectionEnabled: true, validForMillis, privateKey, keyId }));
